@@ -2,6 +2,11 @@ import { useEffect, useRef } from 'react'
 import * as maplibregl from 'maplibre-gl'
 import { mapStyle, MAX_BOUNDS, START, MAX_ZOOM, coverZoom, artScale, detailProtocol } from './mapConfig.js'
 
+// MapLibre 6 busca su worker junto a su propio archivo, una ruta que Vite no ve al empaquetar:
+// se incluye a mano para que exista también en la versión publicada
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
+
+maplibregl.setWorkerUrl(workerUrl)
 maplibregl.addProtocol('detalle', detailProtocol)
 
 export default function MapView({ onReady, label }) {

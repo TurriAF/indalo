@@ -1,11 +1,15 @@
 // Pruebas de extremo a extremo en Edge: arranca Vite, abre la web y la usa como una persona (ratón y teclado).
-// npm run e2e   (necesita las teselas en public/tiles)
-import { createServer } from 'vite'
+// npm run e2e   prueba la versión empaquetada (dist), la misma que se publica: npm run build antes
+// npm run e2e -- --dev   prueba el servidor de desarrollo
+import { createServer, preview } from 'vite'
 import { chromium } from 'file:///C:/Users/turri/Desktop/accesa/node_modules/playwright-core/index.mjs'
 
 const PORT = 5191
-const server = await createServer({ server: { port: PORT, strictPort: true }, logLevel: 'error' })
-await server.listen()
+const dev = process.argv.includes('--dev')
+const server = dev
+  ? await (await createServer({ server: { port: PORT, strictPort: true }, logLevel: 'error' })).listen()
+  : await preview({ preview: { port: PORT, strictPort: true }, logLevel: 'error' })
+console.log(dev ? '(servidor de desarrollo)' : '(versión empaquetada: dist)')
 const browser = await chromium.launch({ channel: 'msedge' })
 const BASE = `http://localhost:${PORT}`
 
@@ -33,7 +37,7 @@ async function test(name, fn, { viewport = { width: 1280, height: 860 }, visited
 const expect = (ok, msg) => { if (!ok) throw new Error(msg) }
 const mapReady = (page) => page.waitForFunction(() => window.__indaloMap?.loaded() && window.__indaloMap.areTilesLoaded(), null, { timeout: 30000 })
 async function axe(page) {
-  await page.addScriptTag({ url: '/node_modules/axe-core/axe.min.js' })
+  await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
   const r = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.map((v) => `${v.id} (${v.nodes[0].target})`))
   expect(r.length === 0, `axe: ${r.join(', ')}`)
 }
@@ -130,6 +134,8 @@ await test('los servicios se encienden en el mapa y se listan los cercanos', asy
   await page.getByRole('button', { name: /Farmacias/ }).click()
   await page.locator('.servicios-cerca li').first().waitFor()
   expect(await page.evaluate(() => JSON.stringify(window.__indaloMap.getFilter('servicios')).includes('farmacia')), 'la capa no filtra farmacias')
+  // Las capas de puntos necesitan el worker de MapLibre: si no carga, no se dibuja nada
+  await page.waitForFunction(() => window.__indaloMap.queryRenderedFeatures({ layers: ['servicios'] }).length > 0, null, { timeout: 10000 })
   await axe(page)
 })
 
@@ -173,6 +179,6 @@ await test('en el móvil la barra cabe entera y la ficha es una hoja inferior', 
 }, { viewport: { width: 375, height: 812 } })
 
 await browser.close()
-await server.close()
+await (server.close?.() ?? server.httpServer?.close())
 console.log(`\n${passed} correctas, ${failed} fallidas`)
 process.exit(failed ? 1 : 0)

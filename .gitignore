@@ -15,3 +15,6 @@ data/osm-services.json
 
 # Teselas generadas (≈ 100–300 MB): se crean con npm run render-tiles y se publican aparte
 public/tiles/
+
+# Local Netlify folder
+.netlify
