@@ -1,0 +1,29 @@
+# La web se publica ya generada (npm run build → dist), porque las teselas no están en el repositorio.
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+# Archivos con huella en el nombre: no cambian nunca
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Teselas del mapa: un día en el navegador, y mientras tanto se renuevan sin esperar
+[[headers]]
+  for = "/tiles/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/art/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(self), camera=(), microphone=()"
+    X-Frame-Options = "SAMEORIGIN"
