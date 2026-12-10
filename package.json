@@ -1,0 +1,35 @@
+{
+  "name": "indalo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "fetch-osm": "node scripts/fetch-osm.mjs",
+    "fetch-elevation": "node scripts/fetch-elevation.mjs",
+    "build-layers": "node scripts/build-layers.mjs",
+    "build-terrain": "node scripts/build-terrain.mjs",
+    "render-tiles": "node scripts/render-tiles.mjs",
+    "test": "vitest run",
+    "build-live-data": "node scripts/build-live-data.mjs",
+    "fetch-services": "node scripts/fetch-services.mjs",
+    "build-services": "node scripts/build-services.mjs",
+    "build-sound-data": "node scripts/build-sound-data.mjs",
+    "detail-tiles": "node scripts/detail-tiles.mjs",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
+    "roughjs": "^4.6.6",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.22.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

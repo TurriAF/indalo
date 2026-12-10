@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Indalo · dibujante de teselas</title>
+<style>
+  @font-face { font-family: Caveat; font-weight: 700; src: url(/node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2) format('woff2'); }
+  body { margin: 0; background: #ddd; }
+</style>
+</head>
+<body>
+<script type="module">
+  import rough from '/node_modules/roughjs/bundled/rough.esm.js'
+  import { drawTile } from '/render/draw.js'
+
+  // Las capas van por trozos (rejilla del zoom 11): se cargan cuando hacen falta y se guardan las últimas
+  const { z: CZ } = await (await fetch('/data/layers/index.json')).json()
+  const cache = new Map()
+  async function chunk(k) {
+    if (!cache.has(k)) {
+      cache.set(k, fetch(`/data/layers/${k}.json`).then((r) => r.json()).then((d) => ({ features: d.features, sea: d.features.find((f) => f.kind === 'sea')?.geom[0] })))
+      if (cache.size > 3) cache.delete(cache.keys().next().value)
+    }
+    return cache.get(k)
+  }
+  await document.fonts.load('700 20px Caveat')
+  // Relieve opcional: sombreado y curvas de nivel
+  let terrain = null
+  const tr = await fetch('/data/terrain.json')
+  if (tr.ok) {
+    terrain = await tr.json()
+    for (const c of terrain.contours) {
+      const xs = c.pts.map((p) => p[0]), ys = c.pts.map((p) => p[1])
+      c.bbox = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+    }
+  }
+
+  // Dibuja una tesela y la devuelve como WebP en base64
+  window.renderTile = async (z, x, y, type = 'image/webp', quality = 0.86) => {
+    const { features, sea: seaRing } = await chunk(`${x >> (z - CZ)}_${y >> (z - CZ)}`)
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 512
+    drawTile(canvas, { z, x, y, features, rough, seaRing, terrain })
+    return canvas.toDataURL(type, quality)
+  }
+  window.ready = true
+</script>
+</body>
+</html>

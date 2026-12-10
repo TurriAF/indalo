@@ -1,0 +1,17 @@
+node_modules/
+dist/
+data/osm.json
+data/elevation.json
+*.local.md
+.claude/
+data/osm-parts/
+data/osm-ciudad.json
+data/layers/
+data/terrain.json
+data/tiles-ciudad/
+data/*-ciudad.json
+data/*.log
+data/osm-services.json
+
+# Teselas generadas (≈ 100–300 MB): se crean con npm run render-tiles y se publican aparte
+public/tiles/

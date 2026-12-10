@@ -1,0 +1,4 @@
+{
+  "_ayuda": "Servicios que faltan en OpenStreetMap. Cada punto: [categoría, longitud, latitud, nombre, detalle]. Categorías: bus, salud, farmacia, deporte, mercado, wifi, bici. Después: npm run build-services",
+  "points": []
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" width="160" height="130">
+<defs>
+<filter id="t" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+<filter id="a" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="12"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+</defs>
+<ellipse cx="80" cy="118" rx="66" ry="8" fill="#3a2d26" opacity="0.13" filter="url(#a)"/>
+<g filter="url(#t)" stroke="#3a2d26" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+
+<path d="M6 116 C30 92 48 70 80 62 C112 56 136 84 154 116 Z" fill="#efd79b"/>
+<path d="M18 104 L18 84 L58 70 L58 66 L104 60 L104 64 L140 82 L140 104" fill="#d8a368"/>
+<path d="M18 84 L18 80 L23 80 L23 84 L27 84 L27 80 L32 80 L32 84 L36 84 L36 80 L41 80 L41 84 L45 84 L45 80 L50 80 L50 84 L54 84" fill="none"/>
+<path d="M58 70 L104 64" fill="none"/>
+<path d="M104 82 L104 78 L109 78 L109 82 L113 82 L113 78 L118 78 L118 82 L122 82 L122 78 L127 78 L127 82 L131 82 L131 78 L136 78 L136 82 L140 82" fill="none"/>
+<rect x="88" y="30" width="22" height="36" fill="#d8a368"/>
+<path d="M88 30 L88 26 L92 26 L92 30 L94.5 30 L94.5 26 L98.5 26 L98.5 30 L101 30 L101 26 L105 26 L105 30 L107.5 30" fill="none"/>
+<rect x="30" y="64" width="14" height="22" fill="#b07a45"/>
+<path d="M30 64 L30 61 L33 61 L33 64 L35.5 64 L35.5 61 L38.5 61 L38.5 64 L41 64 L41 61 L44 61 L44 64 L44 64" fill="none"/>
+<rect x="126" y="66" width="13" height="18" fill="#b07a45"/>
+<path d="M96 46 L96 52 M102 46 L102 52 M95 66 v-6 a3 3 0 0 1 8 0 v6" fill="none"/>
+<path d="M30 98 h12 M70 92 h16 M110 96 h12 M50 104 h10" fill="none" stroke-width="1.1"/>
+<path d="M60 104 q1.8 -12.6 -0.9 -25.2" fill="none" stroke-width="2.4"/>
+<path d="M59.1 78.8 q-9 -1.8 -13.5 5.4 M59.1 78.8 q9 -3.6 13.5 3.6 M59.1 78.8 q-5.4 -8.1 -11.700000000000001 -7.2 M59.1 78.8 q6.3 -8.1 11.700000000000001 -6.3 M59.1 78.8 q0.9 -8.1 -1.8 -10.8" fill="none" stroke="#7d9c55" stroke-width="2.6"/>
+</g>
+</svg>
