@@ -26,7 +26,10 @@
     "pbf-services": "node --max-old-space-size=4096 scripts/pbf-services.mjs",
     "sample-tiles": "node scripts/sample-tiles.mjs",
     "fetch-photos": "node scripts/fetch-photos.mjs",
-    "pbf-hours": "node --max-old-space-size=4096 scripts/pbf-hours.mjs"
+    "pbf-hours": "node --max-old-space-size=4096 scripts/pbf-hours.mjs",
+    "pbf-trails": "node --max-old-space-size=6144 scripts/pbf-trails.mjs",
+    "build-social-places": "node scripts/build-social-places.mjs",
+    "build-routes": "node --max-old-space-size=8192 scripts/build-routes.mjs"
   },
   "devDependencies": {
     "@fontsource/caveat": "^5.3.1",

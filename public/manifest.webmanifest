@@ -1,0 +1,17 @@
+{
+  "name": "Indalo · Almería y su tierra, dibujadas a mano",
+  "short_name": "Indalo",
+  "description": "Un mapa de la provincia de Almería dibujado a mano, con sus lugares, su historia, su luz y su tiempo en directo.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3e9d2",
+  "theme_color": "#f3e9d2",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/indalo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

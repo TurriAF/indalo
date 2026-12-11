@@ -29,6 +29,7 @@ export const PROVINCE_PLACES = [
   },
   {
     id: 'salinas',
+    art: 'salinas',
     category: 'naturaleza',
     coords: [-2.2238, 36.7679],
     name: { es: 'Salinas de Cabo de Gata', en: 'Cabo de Gata salt flats' },
@@ -74,6 +75,7 @@ export const PROVINCE_PLACES = [
   },
   {
     id: 'genoveses',
+    art: 'genoveses',
     category: 'naturaleza',
     coords: [-2.11972, 36.74389],
     name: { es: 'Playa de los Genoveses', en: 'Los Genoveses beach' },
@@ -103,11 +105,11 @@ export const PROVINCE_PLACES = [
     epoch: { es: 'Fiebre del oro, 1880–1990', en: 'Gold rush, 1880–1990' },
     text: {
       es: [
-        'En este valle volcánico hubo una fiebre del oro que duró más de un siglo, desde la década de 1880 hasta la de 1990. Entre 1957 y 1966 se sacaron unos 5000 kilos de oro; solo el «filón 340» dio 1000 kilos en poco más de dos años.',
+        'En este valle volcánico hubo una fiebre del oro que duró más de un siglo, desde la década de 1880 hasta la de 1990. En total se sacaron unos 5000 kilos de oro; solo el «filón 340» dio 1000 kilos en poco más de dos años.',
         'Hoy el pueblo, de menos de 200 habitantes, conserva las ruinas de la planta de tratamiento, un anfiteatro levantado en 2005 sobre los restos de la planta de los ingleses y el jardín botánico El Albardinar.',
       ],
       en: [
-        'This volcanic valley had a gold rush that lasted over a century, from the 1880s to the 1990s. Between 1957 and 1966 around 5,000 kg of gold were mined; the "Lode 340" alone yielded 1,000 kg in just over two years.',
+        'This volcanic valley had a gold rush that lasted over a century, from the 1880s to the 1990s. In all, around 5,000 kg of gold were mined; the "Lode 340" alone yielded 1,000 kg in just over two years.',
         'Today the village, with fewer than 200 people, keeps the ruins of the processing plant, an amphitheatre built in 2005 on the remains of the English plant, and the El Albardinar botanical garden.',
       ],
     },
@@ -119,6 +121,7 @@ export const PROVINCE_PLACES = [
   },
   {
     id: 'isleta-moro',
+    art: 'isleta-moro',
     category: 'pueblo',
     coords: [-2.05233, 36.81436],
     name: { es: 'La Isleta del Moro', en: 'La Isleta del Moro' },
@@ -141,6 +144,7 @@ export const PROVINCE_PLACES = [
   },
   {
     id: 'cala-san-pedro',
+    art: 'cala-san-pedro',
     category: 'naturaleza',
     coords: [-1.97861, 36.90444],
     name: { es: 'Cala de San Pedro', en: 'San Pedro cove' },
@@ -208,6 +212,7 @@ export const PROVINCE_PLACES = [
   },
   {
     id: 'vela-blanca',
+    art: 'vela-blanca',
     category: 'monumento',
     coords: [-2.17, 36.7246],
     name: { es: 'Torre de la Vela Blanca', en: 'Vela Blanca tower' },
@@ -300,6 +305,7 @@ export const PROVINCE_PLACES = [
   },
   {
     id: 'villaricos',
+    art: 'villaricos',
     category: 'historia',
     coords: [-1.7711, 37.248],
     name: { es: 'Villaricos, la antigua Baria', en: 'Villaricos, ancient Baria' },
@@ -369,6 +375,7 @@ export const PROVINCE_PLACES = [
   },
   {
     id: 'castillo-tabernas',
+    art: 'castillo-tabernas',
     category: 'monumento',
     coords: [-2.39394, 37.05182],
     name: { es: 'Castillo de Tabernas', en: 'Tabernas castle' },
@@ -391,6 +398,7 @@ export const PROVINCE_PLACES = [
   },
   {
     id: 'plataforma-solar',
+    art: 'plataforma-solar',
     category: 'cultura',
     coords: [-2.35833, 37.09167],
     name: { es: 'Plataforma Solar de Almería', en: 'Almería Solar Platform' },
@@ -461,6 +469,7 @@ export const PROVINCE_PLACES = [
   },
   {
     id: 'sierra-maria',
+    art: 'sierra-maria',
     category: 'naturaleza',
     coords: [-2.132, 37.7075],
     name: { es: 'Sierra de María-Los Vélez', en: 'Sierra de María-Los Vélez' },
@@ -531,6 +540,7 @@ export const PROVINCE_PLACES = [
   },
   {
     id: 'purchena',
+    art: 'purchena-alcazaba',
     category: 'historia',
     coords: [-2.36056, 37.34806],
     name: { es: 'Purchena', en: 'Purchena' },
@@ -851,6 +861,7 @@ export const PROVINCE_PLACES = [
   // ── Río Nacimiento ─────────────────────────────────────────────
   {
     id: 'finana',
+    art: 'finana',
     category: 'monumento',
     coords: [-2.841, 37.17182],
     name: { es: 'Alcazaba de Fiñana', en: 'Fiñana fortress' },
@@ -897,6 +908,7 @@ export const PROVINCE_PLACES = [
   // ── Más del Levante y de Cabo de Gata ─────────────────────────────────────────────
   {
     id: 'cabo-gata',
+    art: 'cabo-gata',
     category: 'naturaleza',
     coords: [-2.03, 36.9],
     name: { es: 'Parque natural de Cabo de Gata-Níjar', en: 'Cabo de Gata-Níjar Natural Park' },
@@ -919,6 +931,7 @@ export const PROVINCE_PLACES = [
   },
   {
     id: 'minihollywood',
+    art: 'minihollywood',
     category: 'cine',
     coords: [-2.43224, 37.02038],
     name: { es: 'Poblado del Oeste de Tabernas', en: 'Tabernas Wild West town' },
@@ -963,6 +976,7 @@ export const PROVINCE_PLACES = [
   },
   {
     id: 'castillo-cuevas',
+    art: 'castillo-cuevas',
     category: 'monumento',
     coords: [-1.88281, 37.29684],
     name: { es: 'Castillo de Cuevas del Almanzora', en: 'Cuevas del Almanzora castle' },

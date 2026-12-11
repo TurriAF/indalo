@@ -3,6 +3,12 @@ import { RASTER_LAYERS } from './mapConfig.js'
 // Todo se hace con propiedades de MapLibre: las teselas no se vuelven a generar.
 import { PROVINCE as BBOX } from '../render/area.js'
 import route from './data/tourRoute.json'
+import routes from './data/routes.json'
+
+// Tramos de cada ruta: la de la capital, a pie (tourRoute.json); las de la provincia, en coche (routes.json)
+export const legsOf = (id) => (id === 'almeria' || !routes[id] ? route.legs : routes[id].legs)
+const routeData = (id) => ({ type: 'FeatureCollection', features: legsOf(id).map((l, i) => ({ type: 'Feature', properties: { leg: i }, geometry: { type: 'LineString', coordinates: l.line } })) })
+let shownTour = 'almeria'
 
 // Cómo se ve cada fase de luz
 export const LIGHT = {
@@ -37,7 +43,7 @@ export function addLiveLayers(map, onDone) {
 
     map.addSource('paseo', {
       type: 'geojson',
-      data: { type: 'FeatureCollection', features: route.legs.map((l, i) => ({ type: 'Feature', properties: { leg: i }, geometry: { type: 'LineString', coordinates: l.line } })) },
+      data: routeData(shownTour),
     })
     const hidden = { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }
     map.addLayer({ id: 'paseo-borde', type: 'line', source: 'paseo', layout: hidden, paint: { 'line-color': '#fbf4e3', 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 4, 17, 10], 'line-opacity': 0.9 } })
@@ -61,17 +67,18 @@ export function applyLight(map, phase) {
   })
 }
 
-// Muestra u oculta la ruta del paseo; `leg` es el tramo que se resalta (-1 para ninguno)
-export function showRoute(map, visible, leg = -1) {
+// Muestra u oculta una ruta; `leg` es el tramo que se resalta (-1 para ninguno)
+export function showRoute(map, visible, leg = -1, tourId = shownTour) {
   whenLoaded(map, () => {
     if (!map.getLayer('paseo')) return
+    if (tourId !== shownTour) { shownTour = tourId; map.getSource('paseo').setData(routeData(tourId)) }
     for (const id of ['paseo-borde', 'paseo', 'paseo-tramo']) map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none')
     map.setFilter('paseo-tramo', ['==', ['get', 'leg'], leg])
   })
 }
 
-export function routeBounds() {
-  const pts = route.legs.flatMap((l) => l.line)
+export function routeBounds(tourId = 'almeria') {
+  const pts = legsOf(tourId).flatMap((l) => l.line)
   const xs = pts.map((p) => p[0])
   const ys = pts.map((p) => p[1])
   return [[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]]

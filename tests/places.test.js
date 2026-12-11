@@ -42,7 +42,7 @@ describe('lugares', () => {
 
   it('cada ilustración existe', () => {
     const withArt = PLACES.filter((p) => p.art)
-    expect(withArt.length).toBe(28)
+    expect(withArt.length).toBe(42)
     for (const p of withArt) expect(existsSync(`public/art/${p.art}.svg`), p.art).toBe(true)
   })
 })
@@ -70,5 +70,33 @@ describe('fichas: fotos, horario y cómo llegar', async () => {
     expect(readableHours('Oct-May Tu-Sa 10:00-14:00', 'en')).toBe('Oct–May Tue–Sat 10:00–14:00')
     expect(readableHours('24/7', 'es')).toBe('abierto siempre')
     for (const v of Object.values(hours)) expect(v.osm).toMatch(/^(node|way)\/\d+$/)
+  })
+})
+
+describe('Almería de cine', async () => {
+  const { CINE } = await import('../src/data/cine.js')
+  const { placeById } = await import('../src/data/places.js')
+  it('cada película va en un lugar que existe, con año, nota en dos idiomas y fuente de Wikipedia', () => {
+    expect(Object.keys(CINE).length).toBeGreaterThanOrEqual(8)
+    for (const [id, films] of Object.entries(CINE)) {
+      expect(placeById(id), id).toBeTruthy()
+      for (const f of films) {
+        expect(f.year).toBeGreaterThan(1940)
+        expect(f.title.es && f.title.en && f.note.es && f.note.en).toBeTruthy()
+        expect(f.source).toMatch(/^https:\/\/es\.wikipedia\.org\/wiki\//)
+      }
+    }
+  })
+})
+
+describe('páginas para compartir', async () => {
+  const { sharePage } = await import('../scripts/vite-share-pages.mjs')
+  const { placeById } = await import('../src/data/places.js')
+  it('cada lugar tiene su título, su imagen y lleva a su ficha', () => {
+    const html = sharePage(placeById('monsul'), true)
+    expect(html).toContain('og:title" content="Playa de Mónsul · Indalo"')
+    expect(html).toContain('/social/monsul.jpg')
+    expect(html).toContain('url=/#lugar=monsul')
+    expect(sharePage(placeById('monsul'), false)).toContain('/social.jpg')
   })
 })

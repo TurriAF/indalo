@@ -28,3 +28,5 @@ data/muestras/
 data/geofabrik/
 data/tile-list.json
 data/osm-services-provincia.json
+data/osm-trails.json
+data/revision-textos.md

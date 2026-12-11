@@ -49,6 +49,16 @@ for (const e of svc.elements) {
 const extra = JSON.parse(readFileSync(new URL('../data/services-extra.json', import.meta.url)))
 for (const [cat, lon, lat, name = '', detail = ''] of extra.points) points.push([cat, round(lon), round(lat), name, detail])
 
+// Senderos y miradores de la provincia (npm run pbf-trails → data/osm-trails.json). Cada sendero, con un punto en su
+// mitad para listarlo; sus líneas van en src/data/trails.json, que solo se descarga al encender los senderos
+const trailsFile = new URL('../data/osm-trails.json', import.meta.url)
+if (existsSync(trailsFile)) {
+  const { trails, viewpoints } = JSON.parse(readFileSync(trailsFile))
+  for (const [lon, lat, name] of viewpoints) points.push(['mirador', round(lon), round(lat), name, 'mirador'])
+  for (const tr of trails) points.push(['sendero', round(tr.at[0]), round(tr.at[1]), tr.name, [tr.ref, tr.distance && `${tr.distance} km`].filter(Boolean).join(' · ')])
+  writeFileSync(new URL('../src/data/trails.json', import.meta.url), JSON.stringify(trails.flatMap((tr) => tr.lines)))
+}
+
 const osm = JSON.parse(readFileSync(new URL('../data/osm.json', import.meta.url)))
 const cycleways = osm.elements
   .filter((e) => e.type === 'way' && e.tags?.highway === 'cycleway' && e.geometry)

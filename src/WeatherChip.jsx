@@ -16,30 +16,31 @@ const paths = {
 
 const fmt = (n, lang) => n.toLocaleString(lang === 'en' ? 'en-GB' : 'es-ES')
 
-export default function WeatherChip({ lang, t, light, agenda, onEvent }) {
+export default function WeatherChip({ lang, t, light, agenda, onEvent, zone }) {
   const [w, setW] = useState(null)
   const [error, setError] = useState(false)
   const [open, setOpen] = useState(false)
   const detailsId = useId()
   useEffect(() => {
     let alive = true
-    const load = () => getWeather().then((d) => alive && (setW(d), setError(false))).catch(() => alive && setError(true))
+    const load = () => getWeather(Date.now(), globalThis.localStorage, globalThis.fetch, zone).then((d) => alive && (setW(d), setError(false))).catch(() => alive && setError(true))
     load()
     const id = setInterval(load, 10 * 60 * 1000)
     return () => { alive = false; clearInterval(id) }
-  }, [])
+  }, [zone])
 
   if (error && !w) return null
   const d = w && describe(w.code)
   const icon = w && (d.icon === 'sol' && !w.isDay ? 'luna' : d.icon)
   return (
-    <section className="panel tiempo" aria-label={t.weatherLabel} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
+    <section className="panel tiempo" aria-label={t.weatherLabel(zone.name)} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
       {w ? (
         <>
           <button type="button" className="tiempo-boton" aria-expanded={open} aria-controls={detailsId} onClick={() => setOpen((o) => !o)}>
             <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="#3a2d26" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{paths[icon]}</svg>
             <strong>{w.temp}°</strong>
             <span className="tiempo-texto">{WEATHER_TEXT[d.kind][lang]}</span>
+            {zone.id !== 'almeria' && <span className="tiempo-lugar">· {zone.name}</span>}
             {w.sea?.temp != null && <span className="tiempo-mar">· {t.seaShort} {w.sea.temp}°</span>}
             {agenda?.now.length > 0 && (
               <span className="tiempo-fiesta" title={agenda.now.map((e) => e.name[lang]).join(', ')}>
@@ -50,7 +51,7 @@ export default function WeatherChip({ lang, t, light, agenda, onEvent }) {
             <svg className="flecha" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
           </button>
           <div id={detailsId} className="tiempo-detalle" hidden={!open}>
-            <h2>{t.todayTitle}</h2>
+            <h2>{t.todayTitle(zone.name)}</h2>
             <dl>
               {w.sun?.rise && <><dt>{t.sunrise}</dt><dd>{w.sun.rise}</dd></>}
               {w.sun?.set && <><dt>{t.sunset}</dt><dd>{w.sun.set}</dd></>}

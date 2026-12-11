@@ -17,10 +17,25 @@ import { liveMatch } from './data/partidos.js'
 import soundscape from './data/soundscape.json'
 import { START, MAX_BOUNDS } from './mapConfig.js'
 import { placeById } from './data/places.js'
-import { TOUR } from './data/tour.js'
+import { tourById } from './data/tour.js'
 import { addLiveLayers, applyLight, showRoute, routeBounds } from './mapLayers.js'
 import { sunElevation, lightPhase, forcedDate, madridOffset } from './sun.js'
 import { useLang } from './i18n.js'
+import { zoneFor, ZONES } from './weatherZones.js'
+import { saveArea } from './offline.js'
+
+// Zona del tiempo según dónde mira el mapa (cambia solo al terminar de moverse)
+function useWeatherZone(map) {
+  const [zone, setZone] = useState(ZONES[0])
+  useEffect(() => {
+    if (!map) return
+    const update = () => setZone(zoneFor(map.getCenter().toArray()))
+    update()
+    map.on('moveend', update)
+    return () => map.off('moveend', update)
+  }, [map])
+  return zone
+}
 
 const ROOM_FOR_BOTH = 1180
 const idFromHash = () => new URLSearchParams(location.hash.slice(1)).get('lugar')
@@ -107,6 +122,8 @@ export default function App() {
   const [soundOn, setSoundOn] = useState(false)
   // null: sin paseo · -1: presentación · 0…7: parada actual
   const [tourStep, setTourStep] = useState(null)
+  const [tourId, setTourId] = useState('almeria')
+  const tour = tourById(tourId)
   const returnFocus = useRef(null)
   const listButton = useRef(null)
   const tourButton = useRef(null)
@@ -117,7 +134,8 @@ export default function App() {
   const meMarker = useRef(null)
   const place = selectedId && placeById(selectedId)
   const light = useLight(map, lightMode)
-  const sky = useSky()
+  const zone = useWeatherZone(map)
+  const sky = useSky(zone)
   const agenda = useAgenda()
   useSoundscape(map, soundOn, light.phase, sky)
   useServiceLayers(map, activeServices, t)
@@ -135,10 +153,10 @@ export default function App() {
 
   const goStep = useCallback((i) => {
     setTourStep(i)
-    setSelectedId(TOUR[i])
-    flyTo(placeById(TOUR[i]).coords)
-    if (map) showRoute(map, true, i)
-  }, [flyTo, map])
+    setSelectedId(tour.stops[i])
+    flyTo(placeById(tour.stops[i]).coords)
+    if (map) showRoute(map, true, i, tour.id)
+  }, [flyTo, map, tour])
 
   const endTour = useCallback(() => {
     setTourStep(null)
@@ -150,7 +168,7 @@ export default function App() {
     clearPin()
     // Durante el paseo, pulsar una de sus paradas lleva a esa parada; otro lugar sale del paseo
     if (touring) {
-      const i = TOUR.indexOf(id)
+      const i = tour.stops.indexOf(id)
       if (i >= 0) return goStep(i)
       endTour()
     }
@@ -162,7 +180,7 @@ export default function App() {
     const keepList = listOpen && window.innerWidth >= ROOM_FOR_BOTH
     if (!keepList) setListOpen(false)
     flyTo(placeById(id).coords, keepList)
-  }, [flyTo, listOpen, touring, goStep, endTour])
+  }, [flyTo, listOpen, touring, goStep, endTour, tour])
 
   const closePlace = useCallback(() => {
     const wasTouring = touring
@@ -173,7 +191,7 @@ export default function App() {
     back?.focus()
   }, [map, touring, endTour])
 
-  function openTour() {
+  function openTour(id = tourId) {
     setListOpen(false)
     setSearchOpen(false)
     setServicesOpen(false)
@@ -182,9 +200,10 @@ export default function App() {
     setSelectedId(null)
     clearPin()
     setTourStep(-1)
+    setTourId(id)
     if (!map) return
-    showRoute(map, true, -1)
-    map.fitBounds(routeBounds(), { padding: sidePadding(isMobile() ? 20 : 110), duration: reducedMotion() ? 0 : 1400 })
+    showRoute(map, true, -1, id)
+    map.fitBounds(routeBounds(id), { padding: sidePadding(isMobile() ? 20 : 110), duration: reducedMotion() ? 0 : 1400 })
   }
   const closeTourIntro = () => { endTour(); map?.setPadding({ top: 0, right: 0, bottom: 0, left: 0 }); tourButton.current?.focus() }
 
@@ -249,6 +268,22 @@ export default function App() {
   const cycleLight = () => setLightMode((m) => LIGHT_MODES[(LIGHT_MODES.indexOf(m) + 1) % LIGHT_MODES.length])
 
   // «Ubicarme»: punto azul donde está la persona, si está dentro del mapa
+  // Guardar la zona que se ve para usarla sin cobertura (el aviso avanza de cuarto en cuarto)
+  const [saving, setSaving] = useState(false)
+  const saveOffline = async () => {
+    if (!map || saving) return
+    if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return setNotice(t.offlineUnavailable)
+    setSaving(true)
+    setNotice(t.offlineSaving(0))
+    let step = 0
+    const { total, failed } = await saveArea(map, (done, all) => {
+      const q = Math.floor((4 * done) / all)
+      if (q > step && q < 4) { step = q; setNotice(t.offlineSaving(q * 25)) }
+    })
+    setSaving(false)
+    setNotice(failed ? t.offlinePartial(total - failed, total) : t.offlineSaved(total))
+  }
+
   const locate = () => {
     if (!navigator.geolocation) return setNotice(t.locateError)
     setNotice(t.locating)
@@ -339,7 +374,7 @@ export default function App() {
         </button>
       </nav>
 
-      <WeatherChip lang={lang} t={t} light={light} agenda={agenda} onEvent={(ev) => showEvent(map, ev, lang, t)} />
+      <WeatherChip lang={lang} t={t} light={light} agenda={agenda} zone={zone} onEvent={(ev) => showEvent(map, ev, lang, t)} />
 
       <div className="panel controles-extra">
         <button type="button" onClick={cycleLight} aria-label={`${t.lightButton}: ${t.lightModes[lightMode]}`} title={`${t.lightButton}: ${t.lightModes[lightMode]}`}>
@@ -356,6 +391,9 @@ export default function App() {
             {soundOn ? <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /> : <path d="M16 9.5l5 5M21 9.5l-5 5" />}
           </svg>
         </button>
+        <button type="button" onClick={saveOffline} aria-label={t.offline} title={t.offline} aria-busy={saving}>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="#3a2d26" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 4.5h10l5 5v10h-15z" fill="#fbf4e3" /><path d="M12 8.5v7M8.8 12.5l3.2 3.2 3.2-3.2" stroke="#2f6fae" /></svg>
+        </button>
         <button type="button" onClick={locate} aria-label={t.locate} title={t.locate}>
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="#3a2d26" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="6.5" /><circle cx="12" cy="12" r="2.6" fill="#2f6fae" stroke="none" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" /></svg>
         </button>
@@ -366,7 +404,7 @@ export default function App() {
       <main>
         <MapView onReady={setMap} label={t.mapLabel} />
         <PlaceMarkers map={map} lang={lang} t={t} selectedId={selectedId} onSelect={select} />
-        <TourStops map={map} active={touring} step={tourStep} onGo={goStep} />
+        <TourStops map={map} stops={tour.stops} active={touring} step={tourStep} onGo={goStep} />
         <AgendaPins map={map} agenda={agenda} lang={lang} t={t} />
       </main>
       <Sky effect={sky.effect} wind={sky.wind} />
@@ -388,10 +426,10 @@ export default function App() {
           onWelcome={() => { setHelpOpen(false); setWelcome(true) }} />
       )}
       {welcome && !place && tourStep === null && <Welcome t={t} onTour={() => closeWelcome(true)} onExplore={() => closeWelcome(false)} />}
-      {tourStep === -1 && <TourIntro lang={lang} t={t} onStart={() => goStep(0)} onClose={closeTourIntro} />}
+      {tourStep === -1 && <TourIntro tour={tour} lang={lang} t={t} onPick={openTour} onStart={() => goStep(0)} onClose={closeTourIntro} />}
       {place && (
         <PlacePanel place={place} lang={lang} t={t} onClose={closePlace}
-          tour={touring && tourStep >= 0 ? <TourBar step={tourStep} lang={lang} t={t} onGo={goStep} onExit={closePlace} /> : null} />
+          tour={touring && tourStep >= 0 ? <TourBar tour={tour} step={tourStep} lang={lang} t={t} onGo={goStep} onExit={closePlace} /> : null} />
       )}
     </>
   )

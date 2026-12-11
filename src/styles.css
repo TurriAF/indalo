@@ -44,6 +44,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tiempo-boton:hover, .tiempo-boton[aria-expanded='true'] { background: #f2e3c3; }
 .tiempo-boton strong { font: 700 26px/1 Caveat, cursive; }
 .tiempo-mar { color: var(--tinta-suave); }
+.tiempo-lugar { color: var(--tinta-suave); white-space: nowrap; }
 .tiempo-boton[aria-expanded='true'] .flecha { transform: rotate(180deg); }
 .tiempo-detalle { padding: 6px 12px 10px; min-width: 230px; }
 .tiempo-detalle h2 { margin: 2px 0 6px; font: 700 22px/1 Caveat, cursive; color: var(--terracota-oscura); }
@@ -111,12 +112,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .visita dd { margin: 0; }
 .visita p { margin: 4px 0 0; font-size: 12px; }
 .visita p a { color: var(--tinta-suave); }
-.ficha-acciones { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ficha-acciones { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ficha-acciones .fuente { margin-left: auto; }
 .boton {
   display: inline-block; padding: 9px 18px; color: #fff; background: var(--terracota-oscura); text-decoration: none; font-weight: 600;
   border: 2px solid var(--tinta); border-radius: 12px 16px 11px 15px; box-shadow: 0 2px 0 var(--tinta);
 }
 .boton:hover { background: var(--terracota); }
+button.boton { font: inherit; font-weight: 600; cursor: pointer; }
+.boton-claro { color: var(--tinta); background: #fbf4e3; }
+.boton-claro:hover { background: #f2e3c3; }
+.copiado { font-size: 13px; color: var(--terracota-oscura); }
 .fuente { color: var(--tinta-suave); font-size: 12px; }
 
 .lista h3 { margin: 14px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-suave); }
@@ -129,6 +135,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lista-epoca { display: block; font-size: 12px; color: var(--tinta-suave); }
 
 /* Paseo guiado */
+/* Elegir ruta */
+.rutas { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 14px; padding: 0; }
+.rutas button { display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%; padding: 7px 10px; font: inherit; font-size: 13px; font-weight: 600; color: var(--tinta); text-align: left; background: transparent; border: 1.5px solid var(--tinta-suave); border-radius: 10px 12px 9px 13px; cursor: pointer; }
+.rutas button small { font-weight: 400; color: var(--tinta-suave); }
+.rutas button[aria-pressed='true'] { color: #fff; background: var(--terracota-oscura); border-color: var(--tinta); }
+.rutas button[aria-pressed='true'] small { color: #f6e4d4; }
+.paseo-nota { font-size: 13px; color: var(--tinta-suave); }
 .paseo-cifras { display: flex; gap: 18px; margin: 14px 0; }
 .paseo-cifras span { font-size: 13px; color: var(--tinta-suave); }
 .paseo-cifras strong { display: block; font: 700 30px/1 Caveat, cursive; color: var(--tinta); }
@@ -292,3 +305,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--terracota); out
 .popup-evento p { margin: 6px 0 0; line-height: 1.4; }
 .muestra-fiesta { border: 0; background: linear-gradient(#3a2d26, #3a2d26) 4px 2px / 2px 17px no-repeat, linear-gradient(#d9467a, #d9467a) 6px 3px / 13px 8px no-repeat; }
 .controles-extra button[aria-pressed='true'] { background: #f2e3c3; }
+
+/* Pasaporte: lugares visitados (solo en este navegador) */
+.visitado { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 14px; padding: 6px 12px; font: inherit; font-size: 14px; color: var(--tinta); background: transparent; border: 1.5px dashed var(--tinta-suave); border-radius: 999px; cursor: pointer; }
+.visitado.si { color: #fff; background: var(--terracota-oscura); border-style: solid; border-color: var(--terracota-oscura); }
+.pasaporte { margin: 0 0 12px; font-size: 13px; color: var(--tinta-suave); }
+.pasaporte-barra { display: block; height: 6px; margin-bottom: 6px; background: #eadbbb; border-radius: 3px; overflow: hidden; }
+.pasaporte-barra span { display: block; height: 100%; background: var(--terracota-oscura); }
+.lista-visto { color: var(--terracota-oscura); font-weight: 700; }
+.marca.visitada .nombre::after { content: ' ✓'; color: var(--terracota-oscura); }
+
+/* Almería de cine */
+.cine { margin: 16px 0; padding: 10px 14px; background: #efe3cc; border-left: 4px solid var(--tinta); border-radius: 4px 12px 12px 4px; }
+.cine strong { font: 700 21px/1 Caveat, cursive; color: var(--terracota-oscura); }
+.cine ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+.cine li { margin: 4px 0; }
+.cine a { color: var(--tinta); }
+.claqueta { flex: none; }

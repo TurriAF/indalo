@@ -46,7 +46,10 @@ const inside = ([x, y], ring = mainland) => {
 
 // Pueblos turísticos o con lugares del mapa que merecen calles aunque sean pequeños
 const ALWAYS = ['Mojácar', 'San José', 'Rodalquilar', 'Vélez-Blanco', 'Sorbas', 'Laujar de Andarax', 'Purchena', 'Serón', 'Isleta del Moro',
-  'Agua Amarga', 'Las Negras', 'Cabo de Gata', 'Villaricos', 'María', 'Ohanes', 'Fondón', 'Abla', 'Lubrín', 'Bédar', 'Lucainena de las Torres', 'Santa Fe de Mondújar']
+  'Agua Amarga', 'Las Negras', 'Cabo de Gata', 'Villaricos', 'María', 'Ohanes', 'Fondón', 'Abla', 'Lubrín', 'Bédar', 'Lucainena de las Torres', 'Santa Fe de Mondújar',
+  // Pueblos pequeños de la Alpujarra, el río Nacimiento, los Filabres y el Andarax (2.ª tanda)
+  'Enix', 'Felix', 'Gérgal', 'Senés', 'Velefique', 'Bacares', 'Castro de Filabres', 'Alcolea', 'Bayárcal', 'Paterna del Río', 'Canjáyar',
+  'Huécija', 'Rágol', 'Instinción', 'Alboloduy', 'Nacimiento', 'Oria', 'Almócita', 'Padules', 'Terque', 'Tahal', 'Uleila del Campo']
 const zones = places
   .filter((p) => p.lat && inside([p.lon, p.lat]))
   .map((p) => ({ name: p.tags.name, lon: p.lon, lat: p.lat, pop: Number(p.tags.population) || 0 }))

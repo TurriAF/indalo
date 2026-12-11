@@ -10,17 +10,17 @@ export function skyFromWeather(w) {
   return w ? EFFECT[describe(w.code).kind] ?? 'claro' : 'claro'
 }
 
-export function useSky() {
+export function useSky(zone) {
   const forced = new URLSearchParams(location.search).get('cielo')
   const [sky, setSky] = useState(FORCED.has(forced) ? { effect: forced, wind: 15 } : null)
   useEffect(() => {
-    if (sky) return
+    if (FORCED.has(forced)) return
     let alive = true
-    const load = () => getWeather().then((w) => alive && setSky({ effect: skyFromWeather(w), wind: w.wind })).catch(() => {})
+    const load = () => getWeather(Date.now(), globalThis.localStorage, globalThis.fetch, zone).then((w) => alive && setSky({ effect: skyFromWeather(w), wind: w.wind })).catch(() => {})
     load()
     const id = setInterval(load, 10 * 60 * 1000)
     return () => { alive = false; clearInterval(id) }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [zone]) // eslint-disable-line react-hooks/exhaustive-deps
   return sky ?? { effect: 'claro', wind: 0 }
 }
 

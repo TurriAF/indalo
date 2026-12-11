@@ -52,3 +52,16 @@ describe('mapa', () => {
     expect(inRing(ring, [0.5, 0.1])).toBe(false)
   })
 })
+
+describe('sin conexión', async () => {
+  const { tilesFor, MAX_SAVE } = await import('../src/offline.js')
+  it('una zona pequeña baja hasta el detalle que exista; una grande se para antes del tope', () => {
+    const available = { 15: { 16100: [12780] } }
+    const small = tilesFor([[-2.47, 36.835], [-2.46, 36.84]], 14, available)
+    expect(small.some((u) => u.startsWith('/tiles/14/'))).toBe(true)
+    expect(small.filter((u) => u.startsWith('/tiles/15/')).every((u) => u === '/tiles/15/16100/12780.webp')).toBe(true)
+    const big = tilesFor([[-3.1, 36.7], [-1.7, 37.9]], 9, {})
+    expect(big.length).toBeLessThanOrEqual(MAX_SAVE)
+    expect(big.some((u) => u.startsWith('/tiles/9/'))).toBe(true)
+  })
+})

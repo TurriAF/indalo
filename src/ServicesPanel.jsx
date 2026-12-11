@@ -3,12 +3,25 @@ import * as maplibregl from 'maplibre-gl'
 
 // Servicios de OpenStreetMap que se pueden encender en el mapa. Cada uno con su color y su nombre en el panel
 export const SERVICE_COLORS = {
-  bus: '#c2410c', salud: '#be123c', farmacia: '#15803d', deporte: '#1d4ed8', mercado: '#a16207', wifi: '#7e22ce', bici: '#0f766e',
+  bus: '#c2410c', salud: '#be123c', farmacia: '#15803d', deporte: '#1d4ed8', mercado: '#a16207', wifi: '#7e22ce', bici: '#0f766e', mirador: '#4d7c0f', sendero: '#78350f',
 }
 const ORDER = Object.keys(SERVICE_COLORS)
 
 let dataPromise = null
 const loadServices = () => (dataPromise ??= import('./data/services.json').then((m) => m.default))
+let trailsPromise = null
+const loadTrails = () => (trailsPromise ??= import('./data/trails.json').then((m) => m.default))
+
+// Las líneas de los senderos pesan casi medio mega: se piden la primera vez que se encienden
+function syncTrails(map, on) {
+  if (map.getLayer('senderos')) { map.setLayoutProperty('senderos', 'visibility', on ? 'visible' : 'none'); return }
+  if (!on) return
+  loadTrails().then((lines) => {
+    if (map.getLayer('senderos')) return
+    map.addSource('senderos', { type: 'geojson', data: { type: 'MultiLineString', coordinates: lines } })
+    map.addLayer({ id: 'senderos', type: 'line', source: 'senderos', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': SERVICE_COLORS.sendero, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1, 13, 2, 17, 3.5], 'line-dasharray': [1.5, 1.2], 'line-opacity': 0.9 } }, 'servicios')
+  })
+}
 
 const metres = ([a, b], [c, d]) => Math.hypot((a - c) * 89000, (b - d) * 111000)
 
@@ -33,6 +46,7 @@ function syncLayers(map, data, active) {
   }
   map.setFilter('servicios', ['in', ['get', 'cat'], ['literal', active]])
   map.setLayoutProperty('carriles', 'visibility', active.includes('bici') ? 'visible' : 'none')
+  syncTrails(map, active.includes('sendero'))
 }
 
 export default function ServicesPanel({ map, lang, t, active, setActive, onClose }) {
@@ -122,6 +136,7 @@ const title = (cat, name, extra, t) => name || t.serviceExtra[extra] || t.servic
 // Subtítulo: las líneas de autobús, o lo que es cuando el título ya es el nombre
 function subtitle(cat, name, extra, t) {
   if (cat === 'bus') return extra ? `${t.busLines}: ${extra}` : ''
+  if (cat === 'sendero') return extra
   return name ? (t.serviceExtra[extra] ?? t.services[cat]) : ''
 }
 

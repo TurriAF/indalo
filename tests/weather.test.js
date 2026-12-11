@@ -49,3 +49,25 @@ describe('tiempo, sol y mar', () => {
     }
   })
 })
+
+describe('tiempo por zonas', async () => {
+  const { zoneFor, ZONES } = await import('../src/weatherZones.js')
+  it('en el área de Almería es la capital; fuera, la zona más cercana', () => {
+    expect(zoneFor([-2.46, 36.84]).id).toBe('almeria')
+    expect(zoneFor([-2.6, 36.8]).id).toBe('almeria') // Aguadulce, dentro del área
+    expect(zoneFor([-2.08, 37.68]).id).toBe('velez')
+    expect(zoneFor([-2.12, 36.75]).id).toBe('cabo-gata')
+    expect(zoneFor([-1.86, 37.15]).id).toBe('levante')
+  })
+  it('cada zona pide su punto y guarda su propia caché', async () => {
+    const urls = []
+    const fetcher = async (u) => { urls.push(u); return { ok: true, json: async () => ({ current: { temperature_2m: 9, weather_code: 0, is_day: 1, wind_speed_10m: 5 }, daily: {} }) } }
+    const store = new Map(); const mem = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) }
+    const velez = ZONES.find((z) => z.id === 'velez')
+    const w = await getWeather(0, mem, fetcher, velez)
+    expect(w.sea).toBe(null) // tierra adentro, sin mar
+    expect(urls).toHaveLength(1)
+    expect(urls[0]).toContain('latitude=37.69142')
+    expect([...store.keys()]).toEqual(['indalo:tiempo:velez'])
+  })
+})

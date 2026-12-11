@@ -368,6 +368,177 @@ ${palm(60, 100, 0.8)}`),
 <path d="M14 104 h26 v-14 h-26 Z M84 104 h22 v-12 h-22 Z" fill="${C.white}"/>
 <path d="M12 90 h30 M82 92 h26" fill="none"/>
 <path d="M120 40 q8 -3 14 0 M110 30 q6 -2 10 0" fill="none" stroke-width="1.2"/>`),
+
+  // ——— Tanda de la provincia (2): paisajes y monumentos que faltaban ———
+  salinas: wrap(137, `
+<path d="M0 116 C30 112 50 114 80 112 C110 114 130 112 160 116 Z" fill="${C.sand}"/>
+<path d="M4 108 C30 100 60 98 96 100 C120 102 140 98 156 102 L156 110 L4 112 Z" fill="#e7c9cf"/>
+<path d="M14 106 h40 M70 104 h50 M126 104 h24" fill="none" stroke="#c9a2ab" stroke-width="1.1"/>
+<path d="M118 100 L124 72 L138 72 L142 100 Z" fill="${C.white}"/>
+<path d="M120 72 h20" fill="none"/>
+<path d="M58 96 v-22 M66 96 v-22" fill="none" stroke="#d98a96" stroke-width="1.6"/>
+<path d="M58 74 C50 70 50 56 62 54 C74 52 76 64 70 68 C66 70 62 70 62 74 Z" fill="#f0a6b2"/>
+<path d="M70 68 C78 60 76 46 70 40 C66 36 62 38 62 42 C62 46 68 46 70 44" fill="none" stroke="#f0a6b2" stroke-width="3"/>
+<path d="M62 42 l-5 4 l4 1 Z" fill="${C.iron}" stroke-width="1"/>
+<path d="M28 98 v-14 M33 98 v-14" fill="none" stroke="#d98a96" stroke-width="1.3"/>
+<path d="M28 84 C22 82 22 72 31 71 C39 70 40 78 36 81 Z" fill="#f0a6b2"/>
+<path d="M36 80 C40 74 40 64 36 60 l-4 3" fill="none" stroke="#f0a6b2" stroke-width="2.4"/>
+<path d="M96 30 q6 -4 12 0 q6 -4 12 0 M20 36 q5 -3 10 0 q5 -3 10 0" fill="none" stroke-width="1.3"/>`),
+
+  genoveses: wrap(139, `
+<path d="M0 92 C40 90 120 90 160 92 L160 118 L0 118 Z" fill="${C.sea}"/>
+<path d="M30 104 q8 -3 16 0 M100 108 q8 -3 16 0" fill="none" stroke="${C.seaLine}" stroke-width="1.2"/>
+<path d="M0 96 C40 108 120 108 160 96 L160 118 L0 118 Z" fill="${C.sand}"/>
+<path d="M0 92 C10 70 24 62 40 70 C46 74 50 84 52 94 L0 96 Z" fill="#a98a72"/>
+<path d="M120 94 C126 70 140 58 160 60 L160 96 Z" fill="#b39478"/>
+<path d="M126 82 l10 -6 M134 90 l12 -8" fill="none" stroke-width="1.1"/>
+<path d="M78 104 v-26" fill="none" stroke="${C.iron}" stroke-width="2.4"/>
+<path d="M58 80 C64 66 92 64 100 78 C92 74 66 74 58 80 Z" fill="${C.greenDark}"/>
+<path d="M64 72 C70 62 88 60 96 70 C88 68 72 68 64 72 Z" fill="${C.green}"/>
+<path d="M10 70 q3 -4 6 0 M26 64 q3 -4 6 0" fill="none" stroke-width="1"/>`),
+
+  'plataforma-solar': wrap(149, `
+<path d="M0 116 C30 98 70 94 100 96 C130 98 150 104 160 116 Z" fill="#d9b98c"/>
+<path d="M74 96 L76 26 L88 26 L90 96 Z" fill="${C.white}"/>
+<rect x="72" y="20" width="20" height="8" fill="${C.ochreDark}"/>
+<path d="M76 40 h12 M76 58 h12 M76 76 h12" fill="none" stroke-width="1.2"/>
+<path d="M82 24 l-26 -14 M82 24 l28 -12" fill="none" stroke="${C.sky}" stroke-width="1.6"/>
+<g fill="#8fb3c4" stroke-width="1.3">
+<path d="M10 104 l14 -6 l4 6 l-14 6 Z M34 106 l14 -6 l4 6 l-14 6 Z M104 106 l14 -6 l4 6 l-14 6 Z M128 104 l14 -6 l4 6 l-14 6 Z"/>
+<path d="M24 92 l12 -5 l3 5 l-12 5 Z M46 94 l12 -5 l3 5 l-12 5 Z M100 94 l12 -5 l3 5 l-12 5 Z M122 92 l12 -5 l3 5 l-12 5 Z"/>
+</g>
+<path d="M20 108 v6 M44 110 v6 M114 110 v6 M138 108 v6 M32 96 v5 M54 98 v5 M110 98 v5 M132 96 v5" fill="none" stroke-width="1.2"/>
+<circle cx="132" cy="22" r="9" fill="${C.sky}" stroke-width="1.4"/>`),
+
+  'castillo-tabernas': wrap(151, `
+<path d="M0 116 C20 100 34 70 62 56 C90 46 120 58 138 80 C148 92 154 104 160 116 Z" fill="#d2b08a"/>
+<path d="M20 116 L28 96 M120 116 L130 98 M40 116 L46 102" fill="none" stroke="#a5835e" stroke-width="1.2"/>
+<path d="M50 66 L50 44 L60 44 L60 40 L70 40 L70 46 L84 46 L84 62 Z" fill="${C.warm}"/>
+<path d="${merlons(50, 60, 44, 3, 3, 3)}" fill="none"/>
+<path d="M92 60 L92 34 L106 34 L106 40 L110 46 L108 66 Z" fill="${C.warm}"/>
+<path d="M92 34 l4 -4 l3 4 l4 -3 l3 3" fill="none"/>
+<path d="M84 62 L92 60" fill="none"/>
+<path d="M98 46 v6 M56 52 v5" fill="none" stroke-width="1.6"/>
+<path d="M30 104 q20 -6 40 -4" fill="none" stroke-width="1.1"/>`),
+
+  minihollywood: wrap(157, `
+<path d="M0 116 C40 108 120 108 160 116 Z" fill="#d9b98c"/>
+<path d="M14 110 V62 H44 V54 H58 V110 Z" fill="#c9915e"/>
+<path d="M12 62 h48" fill="none"/>
+<rect x="22" y="72" width="10" height="10" fill="${C.white}" stroke-width="1.2"/>
+<path d="M36 110 v-20 h12 v20" fill="${C.ochreDark}"/>
+<path d="M62 110 V50 H104 V110 Z" fill="${C.warm}"/>
+<path d="M58 50 h50 M62 78 h42" fill="none"/>
+<path d="M66 44 h34 v-10 h-34 Z" fill="${C.white}" stroke-width="1.4"/>
+<path d="M72 39 h22" fill="none" stroke="${C.terra}" stroke-width="2"/>
+<path d="M76 110 v-18 l7 4 l7 -4 v18" fill="${C.ochreDark}"/>
+<rect x="66" y="56" width="10" height="12" fill="${C.white}" stroke-width="1.2"/>
+<rect x="90" y="56" width="10" height="12" fill="${C.white}" stroke-width="1.2"/>
+<path d="M108 110 V66 H146 V110 Z" fill="#b98756"/>
+<path d="M104 66 h46" fill="none"/>
+<path d="M114 110 v-16 h10 v16 M130 80 h10 v10 h-10 Z" fill="${C.white}" stroke-width="1.2"/>
+<path d="M148 110 v-14 M148 100 h-5 v-5 M148 104 h5 v-7" fill="none" stroke="${C.greenDark}" stroke-width="2.6"/>`),
+
+  'vela-blanca': wrap(163, `
+<path d="M0 106 C40 102 90 106 160 104 L160 118 L0 118 Z" fill="${C.sea}"/>
+<path d="M14 112 q8 -3 16 0 M120 110 q8 -3 16 0" fill="none" stroke="${C.seaLine}" stroke-width="1.2"/>
+<path d="M30 106 C40 80 56 56 84 50 C108 46 126 64 136 106 Z" fill="#9c7a62"/>
+<path d="M50 96 l8 -10 M70 92 l10 -14 M110 94 l-6 -12" fill="none" stroke-width="1.1"/>
+<path d="M74 52 L76 20 L96 20 L98 52 Z" fill="${C.white}"/>
+<path d="M72 20 h28" fill="none"/>
+<path d="${merlons(74, 98, 20, 4, 3, 3)}" fill="none"/>
+<path d="M82 36 h8 v10 h-8 Z" fill="${C.ochreDark}" stroke-width="1.2"/>
+<path d="M78 28 h4 M90 28 h4" fill="none" stroke-width="1.4"/>`),
+
+  'castillo-cuevas': wrap(167, `
+<path d="M0 116 C30 108 130 108 160 116 Z" fill="${C.sand}"/>
+<path d="M14 110 V64 H124 V110 Z" fill="${C.warm}"/>
+<path d="${merlons(14, 124, 64)}" fill="none"/>
+<path d="M88 110 V34 H128 V110 Z" fill="${C.ochre}"/>
+<path d="${merlons(88, 128, 34)}" fill="none"/>
+<path d="M60 110 v-20 a8 8 0 0 1 16 0 v20" fill="${C.ochreDark}"/>
+<path d="M100 50 h6 v10 h-6 Z M112 50 h6 v10 h-6 Z M100 74 h6 v10 h-6 Z" fill="${C.white}" stroke-width="1.2"/>
+<path d="M24 78 h8 M40 78 h8" fill="none" stroke-width="1.4"/>
+<path d="M140 110 C138 96 144 86 150 86 C156 88 156 100 152 110 Z" fill="${C.green}"/>`),
+
+  finana: wrap(173, `
+<path d="M0 116 C20 82 48 64 80 62 C112 62 140 82 160 116 Z" fill="#c9a888"/>
+<path d="M30 98 L30 80 L72 72 L118 76 L132 92 L132 100" fill="${C.ochre}"/>
+<path d="${merlons(30, 72, 80, 4, 3, 4)}" fill="none"/>
+<path d="M60 74 L60 52 L78 52 L78 72" fill="${C.ochre}"/>
+<path d="${merlons(60, 78, 52, 4, 3, 3)}" fill="none"/>
+<path d="M66 60 v6" fill="none" stroke-width="1.6"/>
+<path d="M14 110 h20 v-10 h-20 Z M40 112 h18 v-10 h-18 Z M120 112 h22 v-10 h-22 Z" fill="${C.white}"/>
+<path d="M12 100 h24 M38 102 h22 M118 102 h26" fill="none"/>`),
+
+  'sierra-maria': wrap(179, `
+<path d="M0 116 L0 84 L30 50 L52 66 L80 30 L108 60 L126 46 L160 80 L160 116 Z" fill="#b8a48c"/>
+<path d="M74 38 L80 30 L88 40 Z M24 58 L30 50 L36 58 Z" fill="${C.white}" stroke-width="1.3"/>
+<path d="M0 116 C30 94 70 92 100 96 C130 98 150 104 160 116 Z" fill="${C.green}"/>
+<g fill="${C.greenDark}" stroke-width="1.4">
+<path d="M22 104 l8 -20 l8 20 Z M44 100 l7 -18 l7 18 Z M100 102 l8 -20 l8 20 Z M122 106 l7 -16 l7 16 Z M70 108 l8 -18 l8 18 Z"/>
+</g>
+<path d="M30 104 v6 M51 100 v6 M108 102 v6 M129 106 v5 M78 108 v5" fill="none" stroke-width="1.4"/>`),
+
+  'purchena-alcazaba': wrap(181, `
+<path d="M0 116 C14 86 40 52 74 44 C108 40 140 70 160 116 Z" fill="#bfa184"/>
+<path d="M62 50 L62 26 L84 26 L84 48" fill="${C.ochre}"/>
+<path d="${merlons(62, 84, 26, 4, 3, 3)}" fill="none"/>
+<path d="M70 34 v6" fill="none" stroke-width="1.6"/>
+<path d="M44 58 L62 50 M84 48 L104 54" fill="none" stroke-width="2.4"/>
+<path d="M20 112 h22 v-14 h-22 Z M46 112 h20 v-12 h-20 Z M98 112 h22 v-14 h-22 Z M124 112 h20 v-12 h-20 Z" fill="${C.white}"/>
+<path d="M18 98 h26 M44 100 h24 M96 98 h26 M122 100 h24" fill="none"/>
+<rect x="74" y="88" width="10" height="24" fill="${C.white}"/>
+<path d="M73 88 L79 80 L85 88 Z" fill="${C.terra}"/>`),
+
+  villaricos: wrap(191, `
+<path d="M0 100 C40 98 120 100 160 98 L160 118 L0 118 Z" fill="${C.sea}"/>
+<path d="M20 108 q8 -3 16 0 M110 110 q8 -3 16 0" fill="none" stroke="${C.seaLine}" stroke-width="1.2"/>
+<path d="M0 102 C30 94 70 92 110 96 L110 108 L0 110 Z" fill="${C.sand}"/>
+<path d="M18 98 v-30 M32 98 v-38 M46 98 v-24" fill="none" stroke="${C.warm}" stroke-width="7"/>
+<path d="M18 98 v-30 M32 98 v-38 M46 98 v-24" fill="none" stroke-width="1"/>
+<path d="M12 98 h42" fill="none"/>
+<path d="M14 66 h8 M28 58 h8" fill="none"/>
+<path d="M114 96 L120 50 L132 50 L138 96 Z" fill="${C.warm}"/>
+<path d="${merlons(118, 134, 50, 3, 3, 3)}" fill="none"/>
+<path d="M60 96 q10 -4 20 0 l-4 6 h-12 Z" fill="${C.terra}"/>
+<path d="M70 92 v-14 l8 10 Z" fill="${C.white}" stroke-width="1.2"/>`),
+
+  'isleta-moro': wrap(193, `
+<path d="M0 96 C40 94 120 96 160 94 L160 118 L0 118 Z" fill="${C.sea}"/>
+<path d="M30 108 q8 -3 16 0 M86 112 q8 -3 16 0" fill="none" stroke="${C.seaLine}" stroke-width="1.2"/>
+<path d="M0 98 C10 88 30 86 50 90 L66 98 L0 104 Z" fill="#9c7a62"/>
+<path d="M8 90 h14 v-10 h-14 Z M24 90 h12 v-12 h-12 Z M38 92 h14 v-10 h-14 Z" fill="${C.white}"/>
+<path d="M6 80 h18 M22 78 h16 M36 82 h18" fill="none"/>
+<path d="M104 96 C106 72 120 56 136 58 C150 62 156 80 156 96 Z" fill="#8a6a54"/>
+<path d="M116 80 l8 -10 M136 76 l6 8" fill="none" stroke-width="1.1"/>
+<path d="M68 104 q10 -4 22 0 l-4 6 h-14 Z" fill="${C.sea}" stroke-width="1.4"/>
+<path d="M68 104 q10 -4 22 0" fill="none" stroke="${C.terra}" stroke-width="2"/>
+<path d="M80 100 v-12" fill="none" stroke-width="1.4"/>`),
+
+  'cala-san-pedro': wrap(197, `
+<path d="M30 100 C60 96 100 96 130 100 L130 118 L30 118 Z" fill="${C.sea}"/>
+<path d="M54 110 q8 -3 16 0 M90 108 q8 -3 16 0" fill="none" stroke="${C.seaLine}" stroke-width="1.2"/>
+<path d="M0 116 L0 40 C10 34 24 44 30 60 C36 76 40 92 44 104 L34 116 Z" fill="#a98a72"/>
+<path d="M160 116 L160 36 C150 30 136 40 128 58 C120 76 118 92 116 104 L126 116 Z" fill="#a98a72"/>
+<path d="M40 104 C60 98 100 98 120 104 L118 110 C100 106 60 106 42 110 Z" fill="${C.sand}"/>
+<path d="M134 56 L136 38 L152 38 L152 56 Z" fill="${C.warm}"/>
+<path d="${merlons(136, 152, 38, 3, 3, 3)}" fill="none"/>
+<path d="M14 58 l6 6 M140 70 l8 -6" fill="none" stroke-width="1.1"/>
+<path d="M76 96 v-14" fill="none" stroke="${C.iron}" stroke-width="2"/>
+<path d="M66 84 C70 76 84 76 88 84 C82 82 72 82 66 84 Z" fill="${C.greenDark}"/>`),
+
+  'cabo-gata': wrap(199, `
+<path d="M0 90 C40 88 120 90 160 88 L160 118 L0 118 Z" fill="${C.sea}"/>
+<path d="M10 100 q8 -3 16 0 M60 108 q8 -3 16 0 M120 102 q8 -3 16 0" fill="none" stroke="${C.seaLine}" stroke-width="1.2"/>
+<path d="M0 90 L0 46 C14 42 26 54 34 70 C40 80 44 86 50 92 Z" fill="#8a6a54"/>
+<path d="M58 100 L62 66 L68 58 L74 68 L78 100 Z" fill="#7b6556"/>
+<path d="M88 104 L92 74 L98 66 L102 72 L106 104 Z" fill="#7b6556"/>
+<path d="M114 98 L118 82 L124 78 L128 98 Z M134 100 L136 88 L142 86 L144 100 Z" fill="#7b6556"/>
+<path d="M64 76 l6 8 M94 82 l6 6" fill="none" stroke-width="1.1"/>
+<path d="M14 50 L16 30 L26 30 L28 50 Z" fill="${C.white}"/>
+<rect x="15" y="24" width="12" height="7" fill="${C.sky}"/>
+<path d="M14 24 L21 18 L28 24 Z" fill="${C.terra}"/>`),
 }
 
 await mkdir('public/art', { recursive: true })

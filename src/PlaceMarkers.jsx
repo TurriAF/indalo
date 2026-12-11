@@ -1,3 +1,4 @@
+import { useVisited } from './passport.js'
 import { useEffect, useRef } from 'react'
 import * as maplibregl from 'maplibre-gl'
 import { PLACES } from './data/places.js'
@@ -9,6 +10,7 @@ const inCity = ([lon, lat]) => lon > BBOX.west && lon < BBOX.east && lat > BBOX.
 // Marcadores accesibles: cada lugar es un botón con nombre. Los monumentos llevan su ilustración.
 export default function PlaceMarkers({ map, lang, t, selectedId, onSelect }) {
   const els = useRef(new Map())
+  const visited = useVisited()
 
   useEffect(() => {
     if (!map) return
@@ -61,6 +63,11 @@ export default function PlaceMarkers({ map, lang, t, selectedId, onSelect }) {
       else btn.removeAttribute('aria-current')
     }
   }, [selectedId, map])
+
+  // Pasaporte: los visitados llevan un sello
+  useEffect(() => {
+    for (const [id, btn] of els.current) btn.classList.toggle('visitada', visited.has(id))
+  }, [visited, map])
 
   return null
 }

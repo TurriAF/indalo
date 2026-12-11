@@ -141,12 +141,27 @@ await test('la lista de lugares funciona solo con teclado', async (page) => {
 await test('el paseo avanza parada a parada', async (page) => {
   await page.goto(`${BASE}/?hora=12:00&cielo=claro`)
   await mapReady(page)
-  await page.getByRole('button', { name: 'Paseo', exact: true }).click()
+  await page.getByRole('button', { name: 'Rutas', exact: true }).click()
   await page.getByRole('button', { name: /Empezar/ }).click()
   await page.getByRole('heading', { level: 2, name: /Alcazaba/ }).waitFor()
   await page.getByRole('button', { name: /Siguiente/ }).click()
   await page.getByRole('heading', { level: 2, name: /Plaza Vieja/ }).waitFor()
   await axe(page)
+})
+
+await test('se elige una ruta en coche por la provincia y avanza por carretera', async (page) => {
+  await page.goto(`${BASE}/?hora=12:00&cielo=claro`)
+  await mapReady(page)
+  await page.getByRole('button', { name: 'Rutas', exact: true }).click()
+  await page.getByRole('button', { name: /La costa de Cabo de Gata/ }).click()
+  await page.getByRole('heading', { level: 2, name: 'La costa de Cabo de Gata' }).waitFor()
+  expect(await page.locator('.paseo-cifras').textContent().then((t) => /en coche/.test(t)), 'no dice que es en coche')
+  await axe(page)
+  await page.getByRole('button', { name: /Empezar/ }).click()
+  await page.getByRole('heading', { level: 2, name: /Salinas/ }).waitFor()
+  expect(await page.getByRole('button', { name: /Siguiente/ }).textContent().then((t) => /Faro.*km.*en coche/.test(t)), 'el tramo no da km y tiempo en coche')
+  const pts = await page.evaluate(() => window.__indaloMap.getSource('paseo').serialize().data.features.length)
+  expect(pts === 6, `la línea no es la de Cabo de Gata (${pts} tramos)`)
 })
 
 await test('la búsqueda encuentra un pueblo y abre su ficha', async (page) => {
@@ -206,6 +221,75 @@ await test('el cielo de tormenta y el sonido se encienden sin errores', async (p
   expect(await sound.getAttribute('aria-pressed') === 'true', 'el sonido no se enciende')
   await page.keyboard.press('m')
   expect(await sound.getAttribute('aria-pressed') === 'false', 'la tecla M no lo apaga')
+})
+
+await test('el pasaporte marca un lugar visitado y lo cuenta en la lista', async (page) => {
+  await page.goto(`${BASE}/?hora=12:00&cielo=claro#lugar=monsul`)
+  await mapReady(page)
+  const been = page.getByRole('button', { name: 'He estado aquí' })
+  await been.click()
+  expect(await been.getAttribute('aria-pressed') === 'true', 'el botón no queda pulsado')
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Lugares' }).click()
+  expect(await page.locator('.pasaporte').textContent().then((t) => /has visitado 1 de \d+/.test(t)), 'la lista no cuenta el visitado')
+  expect(await page.locator('.marca.visitada').count() === 1, 'el marcador no lleva el sello')
+  await page.reload()
+  await mapReady(page)
+  expect(await page.locator('.marca.visitada').count() === 1, 'el pasaporte no se guarda al recargar')
+  await axe(page)
+})
+
+await test('Almería de cine sale en la ficha y en la lista, y la ficha se puede compartir', async (page) => {
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto(`${BASE}/?hora=12:00&cielo=claro#lugar=desierto-tabernas`)
+  await mapReady(page)
+  expect(await page.locator('.cine li').count() >= 3, 'la ficha no lista películas')
+  await page.evaluate(() => { delete Navigator.prototype.share })
+  await page.getByRole('button', { name: 'Compartir' }).click()
+  await page.getByText('Enlace copiado').first().waitFor({ timeout: 3000 })
+  expect((await page.evaluate(() => navigator.clipboard.readText())).endsWith('/lugar/desierto-tabernas/'), 'no copia el enlace de su página')
+  const res = await page.request.get(`${BASE}/lugar/desierto-tabernas/`)
+  expect(res.ok() && (await res.text()).includes('/social/desierto-tabernas.jpg'), 'la página para compartir no lleva su imagen')
+})
+
+await test('senderos y miradores se encienden en los servicios', async (page) => {
+  await page.goto(`${BASE}/?hora=12:00&cielo=claro`)
+  await mapReady(page)
+  await page.evaluate(() => window.__indaloMap.jumpTo({ center: [-2.11, 36.76], zoom: 12 }))
+  await page.getByRole('button', { name: 'Servicios' }).click()
+  await page.getByRole('button', { name: /Senderos señalizados/ }).click()
+  await page.getByRole('button', { name: /Miradores/ }).click()
+  await page.waitForFunction(() => window.__indaloMap.getLayer('senderos'), null, { timeout: 8000 })
+  expect(await page.locator('.servicios-cerca li').count() > 0, 'no lista senderos ni miradores cercanos')
+})
+
+await test('el tiempo sigue a la zona que mira el mapa', async (page) => {
+  const asked = []
+  await page.route('https://api.open-meteo.com/**', (r) => {
+    asked.push(r.request().url())
+    r.fulfill({ json: { current: { temperature_2m: 7, weather_code: 0, is_day: 1, wind_speed_10m: 4 }, daily: { sunrise: ['2026-12-11T08:10'], sunset: ['2026-12-11T17:50'] } } })
+  })
+  await page.route('https://marine-api.open-meteo.com/**', (r) => r.fulfill({ json: { current: { wave_height: 0.4, sea_surface_temperature: 17 } } }))
+  await page.goto(`${BASE}/?hora=12:00&cielo=claro`)
+  await mapReady(page)
+  await page.evaluate(() => window.__indaloMap.jumpTo({ center: [-2.09, 37.69], zoom: 13 }))
+  await page.getByText('· Vélez-Blanco').waitFor({ timeout: 5000 })
+  expect(asked.some((u) => u.includes('latitude=37.69142')), 'no pide el tiempo de Los Vélez')
+  expect(await page.getByRole('region', { name: 'Tiempo ahora en Vélez-Blanco' }).count() === 1, 'la etiqueta no dice la zona')
+})
+
+await test('se puede guardar la zona y abrirla sin conexión', async (page) => {
+  await page.goto(`${BASE}/?hora=12:00&cielo=claro`)
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload() // ya con el service worker al mando
+  await mapReady(page)
+  await page.getByRole('button', { name: 'Guardar esta zona para verla sin conexión' }).click()
+  await page.getByText(/Zona guardada/).waitFor({ timeout: 60000 })
+  await page.context().setOffline(true)
+  await page.reload()
+  await mapReady(page)
+  expect(await page.locator('.marca').count() > 10, 'sin conexión no se abre el mapa')
+  await page.context().setOffline(false)
 })
 
 await test('en el móvil la barra cabe entera y la ficha es una hoja inferior', async (page) => {

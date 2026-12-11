@@ -91,3 +91,26 @@ describe('buscador', () => {
     expect(streets.some(([, , , town]) => town === 'Mojácar')).toBe(true)
   })
 })
+
+
+describe('rutas en coche por la provincia', async () => {
+  const { TOURS, carMinutes } = await import('../src/data/tour.js')
+  const routes = (await import('../src/data/routes.json')).default
+  it('cada ruta tiene paradas que existen, textos en dos idiomas y un tramo por carretera entre cada parada', () => {
+    expect(TOURS.length).toBeGreaterThanOrEqual(4)
+    for (const tour of TOURS) {
+      for (const id of tour.stops) expect(placeById(id), id).toBeTruthy()
+      for (const l of ['es', 'en']) expect(tour.text[l].title && tour.text[l].intro).toBeTruthy()
+      if (tour.mode !== 'car') continue
+      const legs = routes[tour.id].legs
+      expect(legs).toHaveLength(tour.stops.length - 1)
+      legs.forEach((leg, i) => {
+        expect([leg.from, leg.to]).toEqual([tour.stops[i], tour.stops[i + 1]])
+        expect(leg.metres).toBeGreaterThan(500)
+        expect(leg.metres).toBeLessThan(60000)
+        expect(leg.line.length).toBeGreaterThan(3)
+      })
+    }
+    expect(carMinutes(7500)).toBe(10)
+  })
+})
