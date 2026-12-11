@@ -46,3 +46,29 @@ describe('lugares', () => {
     for (const p of withArt) expect(existsSync(`public/art/${p.art}.svg`), p.art).toBe(true)
   })
 })
+
+describe('fichas: fotos, horario y cómo llegar', async () => {
+  const photos = (await import('../src/data/photos.json')).default
+  const hours = (await import('../src/data/hours.json')).default
+  const { readableHours } = await import('../src/openingHours.js')
+  const { placeById } = await import('../src/data/places.js')
+
+  it('las fotos son de Wikimedia, con autor y licencia libre', () => {
+    expect(Object.keys(photos).length).toBeGreaterThan(30)
+    for (const [id, f] of Object.entries(photos)) {
+      expect(placeById(id), id).toBeTruthy()
+      expect(f.src).toMatch(/^https:\/\/[a-z]+\.wikimedia\.org\//)
+      expect(f.src).not.toMatch(/utm_/)
+      expect(f.page).toMatch(/^https:\/\/commons\.wikimedia\.org\//)
+      expect(f.author.length).toBeGreaterThan(0)
+      expect(f.license).toMatch(/^(CC BY|CC0|Public domain|PD)/i)
+    }
+  })
+
+  it('el horario de OpenStreetMap se lee en español y en inglés', () => {
+    expect(readableHours('Tu-Sa 10:30-13:30; Su 11:00-13:00', 'es')).toBe('mar–sáb 10:30–13:30 · dom 11:00–13:00')
+    expect(readableHours('Oct-May Tu-Sa 10:00-14:00', 'en')).toBe('Oct–May Tue–Sat 10:00–14:00')
+    expect(readableHours('24/7', 'es')).toBe('abierto siempre')
+    for (const v of Object.values(hours)) expect(v.osm).toMatch(/^(node|way)\/\d+$/)
+  })
+})

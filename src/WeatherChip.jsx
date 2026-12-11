@@ -44,7 +44,7 @@ export default function WeatherChip({ lang, t, light, agenda, onEvent }) {
             {agenda?.now.length > 0 && (
               <span className="tiempo-fiesta" title={agenda.now.map((e) => e.name[lang]).join(', ')}>
                 <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 15V2" stroke="#3a2d26" strokeWidth="1.6" strokeLinecap="round" /><path d="M3.6 2.6h9.4l-2.4 3.2 2.4 3.2H3.6z" fill="#d9467a" stroke="#3a2d26" strokeWidth="1.3" strokeLinejoin="round" /></svg>
-                <span className="sr-only">{t.partyToday}</span>
+                <span className="sr-only">{t.eventToday(agenda.now.map((e) => e.name[lang]).join(", "))}</span>
               </span>
             )}
             <svg className="flecha" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>

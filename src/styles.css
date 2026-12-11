@@ -98,6 +98,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dato { margin: 16px 0; padding: 10px 14px; background: #f2e3c3; border: 1.5px dashed var(--tinta-suave); border-radius: 12px 10px 14px 9px; }
 .dato strong { font: 700 21px/1 Caveat, cursive; color: var(--terracota-oscura); }
 .dato p { margin: 4px 0 0; font-size: 14px; }
+/* Foto de Wikimedia Commons, con su autor y licencia */
+.ficha-foto { margin: 14px 0; }
+.ficha-foto img { display: block; width: 100%; height: auto; max-height: 240px; object-fit: cover; border: 1.5px solid var(--tinta-suave); border-radius: 10px 12px 9px 13px; background: #eadbbb; }
+.ficha-foto figcaption { margin-top: 4px; font-size: 12px; color: var(--tinta-suave); }
+.ficha-foto figcaption a { color: inherit; }
+/* Horario y entrada (de OpenStreetMap) */
+.visita { margin: 16px 0; padding: 10px 14px; border: 1.5px solid var(--tinta-suave); border-radius: 12px 10px 14px 9px; }
+.visita strong { font: 700 21px/1 Caveat, cursive; color: var(--terracota-oscura); }
+.visita dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 6px 0; font-size: 14px; }
+.visita dt { font-weight: 700; }
+.visita dd { margin: 0; }
+.visita p { margin: 4px 0 0; font-size: 12px; }
+.visita p a { color: var(--tinta-suave); }
 .ficha-acciones { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .boton {
   display: inline-block; padding: 9px 18px; color: #fff; background: var(--terracota-oscura); text-decoration: none; font-weight: 600;

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { easterSunday, occurrence, agendaFor, AGENDA } from '../src/data/agenda.js'
 import { mix, distanceToLines } from '../src/sound.js'
-import { liveMatch, kickoff } from '../src/data/partidos.js'
+import { liveMatch, kickoff, PARTIDOS, matchEvents } from '../src/data/partidos.js'
 
 const byId = (id) => AGENDA.find((e) => e.id === id)
 
@@ -22,7 +22,7 @@ describe('agenda', () => {
     expect(d.now.map((e) => e.id)).toEqual(['pendon'])
     expect(d.next.map((e) => e.id)).toContain('reyes')
     expect(d.next.find((e) => e.id === 'reyes')).toMatchObject({ from: '2027-01-05', inDays: 10 })
-    expect(agendaFor('2027-07-20').pending.map((e) => e.id)).toEqual(['feria'])
+    expect(agendaFor('2027-07-20').pending.map((e) => e.id)).toEqual(['feria', 'pescador-carboneras'])
     expect(agendaFor('2027-03-01').pending).toEqual([])
   })
   it('cada evento tiene textos en los dos idiomas', () => {
@@ -60,5 +60,30 @@ describe('sonido', () => {
     expect(liveMatch(t + 3600000, 60, list)).toBeTruthy()
     expect(liveMatch(t - 60000, 60, list)).toBeNull()
     expect(liveMatch(t + 3 * 3600000, 60, list)).toBeNull()
+  })
+  it('el calendario de partidos solo hace sonar los que tienen hora', () => {
+    // Almería–Albacete, viernes 11 de diciembre de 2026 a las 20:30 (en invierno, UTC+1)
+    const t = kickoff('2026-12-11T20:30', 60)
+    expect(liveMatch(t + 1800000, 60)).toMatchObject({ rival: 'Albacete BP' })
+    // Las jornadas sin hora no suenan nunca
+    expect(liveMatch(Date.parse('2027-01-10T17:00:00Z'), 60)).toBeNull()
+    expect(PARTIDOS.every((p) => p.rival && (p.inicio || p.jornada))).toBe(true)
+  })
+  it('los partidos salen en la agenda: el día con hora o el fin de semana de la jornada', () => {
+    const today = agendaFor('2026-12-11')
+    expect(today.now.map((e) => e.name.es)).toContain('UD Almería – Albacete BP')
+    const ev = matchEvents().find((e) => e.name.es.includes('Las Palmas'))
+    expect(occurrence(ev, 2027)).toEqual({ from: '2027-01-08', to: '2027-01-11' })
+    expect(ev.text.es).toMatch(/aún no ha fijado/)
+  })
+  it('fiestas de los pueblos: fin de semana del mes y domingo más próximo', () => {
+    // Último fin de semana de junio de 2027: sábado 26 y domingo 27
+    expect(occurrence(byId('san-isidro-el-ejido'), 2027)).toEqual({ from: '2027-06-26', to: '2027-06-27' })
+    // 15 de mayo de 2027 es sábado: el domingo más próximo es el 16
+    expect(occurrence(byId('san-isidro-mojacar'), 2027)).toEqual({ from: '2027-05-16', to: '2027-05-16' })
+    // 15 de mayo de 2026 es viernes: el domingo más próximo es el 17
+    expect(occurrence(byId('san-isidro-mojacar'), 2026)).toEqual({ from: '2026-05-17', to: '2026-05-17' })
+    expect(agendaFor('2027-04-25').now.map((e) => e.id)).toEqual(expect.arrayContaining(['san-marcos-adra', 'san-marcos-purchena']))
+    expect(AGENDA.filter((e) => e.source).every((e) => e.source.startsWith('https://es.wikipedia.org/wiki/'))).toBe(true)
   })
 })

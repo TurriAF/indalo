@@ -1,0 +1,26 @@
+{
+ "alcazaba": {
+  "osm": "way/27018547",
+  "fee": "no"
+ },
+ "refugios": {
+  "osm": "node/8893291979",
+  "hours": "Oct-May Tu-Sa 10:30-13:30,17:00-20:00; Jun-Sep Tu-Sa 10:30-13:30,18:00-21:00"
+ },
+ "cable-ingles": {
+  "osm": "way/193639388",
+  "hours": "08:00-21:00"
+ },
+ "mercado": {
+  "osm": "way/550874308",
+  "hours": "Mo-Fr 09:00-21:30; Sa 08:00-15:00"
+ },
+ "museo-guitarra": {
+  "osm": "way/264089591",
+  "hours": "Tu-Sa 10:30-13:30; Su 10:30-13:30"
+ },
+ "velez-blanco": {
+  "osm": "way/196523375",
+  "hours": "We-Su 10:00-14:00, 17:00-20:00"
+ }
+}

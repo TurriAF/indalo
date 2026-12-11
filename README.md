@@ -9,11 +9,11 @@ Un mapa de la provincia de Almería —de Cabo de Gata a Los Vélez y del Ponien
 ## Qué se puede hacer
 
 - **Explorar el mapa ilustrado**: trazo de tinta, aguadas, relieve con curvas de nivel, sierras y picos, ramblas, espacios protegidos, el «mar de plástico» de los invernaderos y las farolas que se encienden de noche.
-- **75 lugares con historia** (28 con ilustración propia): la Alcazaba, la Catedral, el Cable Inglés, el faro de Cabo de Gata, Mónsul, Mojácar, el desierto de Tabernas, el castillo de Vélez-Blanco, Los Millares, Calar Alto… Cada uno con su texto en español e inglés, un dato curioso y su fuente.
+- **75 lugares con historia** (28 con ilustración propia): la Alcazaba, la Catedral, el Cable Inglés, el faro de Cabo de Gata, Mónsul, Mojácar, el desierto de Tabernas, el castillo de Vélez-Blanco, Los Millares, Calar Alto… Cada uno con su texto en español e inglés, un dato curioso y su fuente; muchos, con foto libre de Wikimedia Commons (con su autor y licencia), horario y entrada según OpenStreetMap, y «cómo llegar» andando o en coche.
 - **Paseo guiado** de la Alcazaba al mar, parada a parada, por calles reales.
 - **En directo**: el tiempo, la temperatura del mar y las olas (Open-Meteo); la luz del mapa según el sol de Almería; lluvia, niebla o tormenta dibujadas encima cuando las hay de verdad.
 - **Sonido de la ciudad**, sintetizado en el navegador: olas cerca de la costa, viento, lluvia y truenos, gaviotas, grillos y la afición los días de partido.
-- **Fiestas y citas**: Semana Santa, la Feria, el Día del Pendón… con un banderín en el mapa el día que toca.
+- **Fiestas y citas**: Semana Santa, la Feria, el Día del Pendón, las fiestas de los pueblos (San Marcos en Adra, San Roque en Sorbas, la Virgen de la Salud en Laujar…) y los partidos de la UD Almería en casa, con un banderín en el mapa el día que toca.
 - **Servicios**: salud, farmacias, polideportivos y mercados en toda la provincia; paradas de autobús con sus líneas, wifi y bici en las zonas con detalle.
 - **Buscar** lugares, los pueblos de la provincia y más de 11.000 calles; **ubicarme**; enlaces para compartir cada lugar.
 - **Accesible**: vista en lista, todo con teclado (atajos con `?`), «reducir movimiento» respetado y sin fallos de axe.
@@ -46,6 +46,8 @@ npm run sample-tiles -- 12 -2.10 36.76   # muestra de 3×3 teselas para revisar 
 npm run build-live-data    # ruta del paseo, calles y farolas
 npm run fetch-services && npm run pbf-services && npm run build-services
 npm run build-sound-data   # costa, estadio y recinto ferial
+npm run fetch-photos       # fotos de Wikimedia Commons para las fichas
+npm run pbf-hours          # horario y entrada de OpenStreetMap
 
 npm test                   # pruebas unitarias (Vitest)
 npm run e2e                # pruebas en el navegador (Edge)
@@ -56,7 +58,8 @@ Las teselas (`public/tiles`, unos 400 MB) no están en el repositorio: se genera
 
 ### Datos que se rellenan a mano
 
-- `src/data/partidos.js`: partidos de la UD Almería en casa (para el sonido del estadio).
+- `src/data/partidos.js`: partidos de la UD Almería en casa; al anunciarse el día y la hora de cada jornada, se añade `inicio` (así suena el estadio).
+- `src/data/agenda-provincia.js`: fiestas de los pueblos, con su fuente.
 - `src/data/agenda.js`: fiestas; la Feria espera sus fechas de cada año.
 - `data/services-extra.json`: servicios que aún no están en OpenStreetMap.
 
@@ -64,6 +67,7 @@ Las teselas (`public/tiles`, unos 400 MB) no están en el repositorio: se genera
 
 - Datos del mapa: © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL), en parte a través del extracto de [Geofabrik](https://download.geofabrik.de).
 - Relieve: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen y otras fuentes, en AWS Open Data).
+- Fotos de las fichas: [Wikimedia Commons](https://commons.wikimedia.org), cada una con su autor y licencia.
 - Tiempo y mar: [Open-Meteo](https://open-meteo.com) (CC BY 4.0).
 - Textos de los lugares: propios, contrastados con Wikipedia (enlazada en cada ficha).
 - Tipografía: [Caveat](https://fonts.google.com/specimen/Caveat) (SIL OFL).

@@ -87,6 +87,18 @@ await test('se abre la ficha de un lugar de la provincia desde su marcador', asy
   await page.getByRole('heading', { name: /Vélez-Blanco/ }).first().waitFor({ timeout: 5000 })
 })
 
+await test('la ficha muestra la foto con su autor, el horario y cómo llegar', async (page) => {
+  await page.goto(`${BASE}/?hora=12:00&cielo=claro#lugar=refugios`)
+  await mapReady(page)
+  await page.getByRole('heading', { name: 'Refugios de la Guerra Civil' }).waitFor({ timeout: 5000 })
+  const caption = await page.locator('.ficha-foto figcaption a').textContent()
+  expect(/^Foto: .+ · (CC|PD|Public)/.test(caption), `pie de foto inesperado: ${caption}`)
+  expect(await page.locator('.visita dd').first().textContent().then((t) => /mar–sáb/.test(t)), 'no se lee el horario')
+  const href = await page.getByRole('link', { name: 'Cómo llegar' }).getAttribute('href')
+  expect(href.includes('osrm_foot'), 'en la ciudad, cómo llegar debería ser andando')
+  await axe(page)
+})
+
 await test('la bienvenida sale la primera vez y deja el foco en la barra al cerrarla', async (page) => {
   await page.goto(`${BASE}/?cielo=claro`)
   await page.getByRole('heading', { name: 'Almería, dibujada a mano' }).waitFor()

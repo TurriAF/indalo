@@ -24,7 +24,9 @@
     "fetch-wiki": "node scripts/fetch-wiki.mjs",
     "pbf-to-parts": "node --max-old-space-size=6144 scripts/pbf-to-parts.mjs",
     "pbf-services": "node --max-old-space-size=4096 scripts/pbf-services.mjs",
-    "sample-tiles": "node scripts/sample-tiles.mjs"
+    "sample-tiles": "node scripts/sample-tiles.mjs",
+    "fetch-photos": "node scripts/fetch-photos.mjs",
+    "pbf-hours": "node --max-old-space-size=4096 scripts/pbf-hours.mjs"
   },
   "devDependencies": {
     "@fontsource/caveat": "^5.3.1",

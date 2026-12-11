@@ -4,6 +4,8 @@
 //   easter: [desde, hasta]             días respecto al Domingo de Resurrección
 //   approx: { month, es, en }          fechas que cambian; `dates` por año cuando se anuncien
 import soundscape from './soundscape.json'
+import { matchEvents } from './partidos.js'
+import { PROVINCE_AGENDA } from './agenda-provincia.js'
 
 export const AGENDA = [
   {
@@ -84,6 +86,9 @@ export const AGENDA = [
     place: 'plaza-vieja',
     fixed: ['12-26', '12-26'],
   },
+  // Fiestas de los pueblos (src/data/agenda-provincia.js) y partidos de la UD Almería en casa (src/data/partidos.js)
+  ...PROVINCE_AGENDA,
+  ...matchEvents(),
 ]
 
 // Domingo de Resurrección (algoritmo gregoriano anónimo), como 'YYYY-MM-DD'
@@ -106,6 +111,24 @@ export function occurrence(ev, year) {
   if (ev.easter) {
     const e = toDay(easterSunday(year))
     return { from: fromDay(e + ev.easter[0] * DAY), to: fromDay(e + ev.easter[1] * DAY) }
+  }
+  if (ev.weekend) {
+    // n-ésimo sábado del mes (n = -1: el último), y el domingo siguiente
+    const { month, n } = ev.weekend
+    const sats = []
+    for (let day = 1; day <= 31; day++) {
+      const d = new Date(Date.UTC(year, month - 1, day))
+      if (d.getUTCMonth() !== month - 1) break
+      if (d.getUTCDay() === 6) sats.push(d.getTime())
+    }
+    const sat = n < 0 ? sats.at(n) : sats[n - 1]
+    return { from: fromDay(sat), to: fromDay(sat + DAY) }
+  }
+  if (ev.nearSunday) {
+    const target = toDay(`${year}-${ev.nearSunday}`)
+    const dow = new Date(target).getUTCDay()
+    const sunday = target + (dow <= 3 ? -dow : 7 - dow) * DAY
+    return { from: fromDay(sunday), to: fromDay(sunday) }
   }
   const d = ev.dates?.[year]
   return d ? { from: d[0], to: d[1] } : null

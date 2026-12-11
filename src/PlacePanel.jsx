@@ -1,5 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { CATEGORIES } from './data/places.js'
+import photos from './data/photos.json'
+import hours from './data/hours.json'
+import { readableHours } from './openingHours.js'
+import { BBOX } from '../render/area.js'
+
+const inCity = ([lon, lat]) => lon > BBOX.west && lon < BBOX.east && lat > BBOX.south && lat < BBOX.north
 
 // `tour`: barra del paseo guiado (opcional), que va arriba de la ficha
 export default function PlacePanel({ place, lang, t, onClose, tour }) {
@@ -12,7 +18,11 @@ export default function PlacePanel({ place, lang, t, onClose, tour }) {
   }, [place.id])
 
   const [lon, lat] = place.coords
-  const directions = `https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=%3B${lat}%2C${lon}`
+  // En la zona de Almería, la ruta andando; en el resto de la provincia, en coche
+  const engine = inCity(place.coords) ? 'fossgis_osrm_foot' : 'fossgis_osrm_car'
+  const directions = `https://www.openstreetmap.org/directions?engine=${engine}&route=%3B${lat}%2C${lon}`
+  const photo = photos[place.id]
+  const visit = hours[place.id]
   return (
     <aside ref={panel} className="panel ficha" aria-labelledby="ficha-titulo" onKeyDown={(e) => e.key === 'Escape' && onClose()}>
       <button type="button" className="cerrar" onClick={onClose} aria-label={tour ? t.exitTour : t.close}>×</button>
@@ -21,6 +31,22 @@ export default function PlacePanel({ place, lang, t, onClose, tour }) {
       <p className="ficha-meta">{CATEGORIES[place.category][lang]} · {place.epoch[lang]}</p>
       <h2 id="ficha-titulo" ref={heading} tabIndex={-1}>{place.name[lang]}</h2>
       {place.text[lang].map((para, i) => <p key={i}>{para}</p>)}
+      {photo && (
+        <figure className="ficha-foto">
+          <img src={photo.src} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+          <figcaption><a href={photo.page} target="_blank" rel="noreferrer">{t.photoBy(photo.author, photo.license)}</a></figcaption>
+        </figure>
+      )}
+      {visit && (
+        <div className="visita">
+          <strong>{t.visit}</strong>
+          <dl>
+            {visit.hours && <><dt>{t.hours}</dt><dd>{readableHours(visit.hours, lang)}</dd></>}
+            {visit.fee && <><dt>{t.entry}</dt><dd>{visit.fee === 'no' ? t.entryFree : t.entryPaid}{visit.charge ? ` (${visit.charge})` : ''}</dd></>}
+          </dl>
+          <p><a href={`https://www.openstreetmap.org/${visit.osm}`} target="_blank" rel="noreferrer">{t.visitNote}</a></p>
+        </div>
+      )}
       <div className="dato">
         <strong>{t.fact}</strong>
         <p>{place.fact[lang]}</p>

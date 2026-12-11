@@ -1,0 +1,434 @@
+{
+ "alcazaba": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Alcazaba_1%2C_Almeria%2C_Spain.jpg/960px-Alcazaba_1%2C_Almeria%2C_Spain.jpg",
+  "width": 640,
+  "height": 333,
+  "page": "https://commons.wikimedia.org/wiki/File:Alcazaba_1,_Almeria,_Spain.jpg",
+  "author": "Jebulon",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "catedral": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Almeria_Cathedral_2023_-_Main_fa%C3%A7ade_panorama.jpg/960px-Almeria_Cathedral_2023_-_Main_fa%C3%A7ade_panorama.jpg",
+  "width": 640,
+  "height": 309,
+  "page": "https://commons.wikimedia.org/wiki/File:Almeria_Cathedral_2023_-_Main_fa%C3%A7ade_panorama.jpg",
+  "author": "Fernando",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "plaza-vieja": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Plaza_Vieja_Almer%C3%ADa_2026.jpg/960px-Plaza_Vieja_Almer%C3%ADa_2026.jpg",
+  "width": 640,
+  "height": 467,
+  "page": "https://commons.wikimedia.org/wiki/File:Plaza_Vieja_Almer%C3%ADa_2026.jpg",
+  "author": "JamesNarmer",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "refugios": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Entrada_refugios_Almer%C3%ADa.JPG/960px-Entrada_refugios_Almer%C3%ADa.JPG",
+  "width": 640,
+  "height": 480,
+  "page": "https://commons.wikimedia.org/wiki/File:Entrada_refugios_Almer%C3%ADa.JPG",
+  "author": "Schumi4ever",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "puerta-purchena": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Puerta_Purchena_2026.jpg/960px-Puerta_Purchena_2026.jpg",
+  "width": 640,
+  "height": 482,
+  "page": "https://commons.wikimedia.org/wiki/File:Puerta_Purchena_2026.jpg",
+  "author": "Urci dream",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "cable-ingles": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/20220813_Cable_Ingl%C3%A9s_de_Almer%C3%ADa.jpg/960px-20220813_Cable_Ingl%C3%A9s_de_Almer%C3%ADa.jpg",
+  "width": 640,
+  "height": 360,
+  "page": "https://commons.wikimedia.org/wiki/File:20220813_Cable_Ingl%C3%A9s_de_Almer%C3%ADa.jpg",
+  "author": "Ismael Olea",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "estacion": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Estaci%C3%B3n_de_Almer%C3%ADa_noche.jpg/960px-Estaci%C3%B3n_de_Almer%C3%ADa_noche.jpg",
+  "width": 640,
+  "height": 256,
+  "page": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_de_Almer%C3%ADa_noche.jpg",
+  "author": "Pacolopeh",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "zapillo": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Costa_almeria_zapillo.jpg/960px-Costa_almeria_zapillo.jpg",
+  "width": 640,
+  "height": 480,
+  "page": "https://commons.wikimedia.org/wiki/File:Costa_almeria_zapillo.jpg",
+  "author": "Schumi4ever",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "san-juan": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Iglesia_de_San_Juan_Evangelista_%281%29.jpg/960px-Iglesia_de_San_Juan_Evangelista_%281%29.jpg",
+  "width": 640,
+  "height": 493,
+  "page": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Juan_Evangelista_(1).jpg",
+  "author": "Olea",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "santiago": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/IglesiaSantiago003.jpg/960px-IglesiaSantiago003.jpg",
+  "width": 640,
+  "height": 1146,
+  "page": "https://commons.wikimedia.org/wiki/File:IglesiaSantiago003.jpg",
+  "author": "Juan Luis Viciana Artero",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "aljibes": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Aljibe_Almer%C3%ADa.jpg/960px-Aljibe_Almer%C3%ADa.jpg",
+  "width": 640,
+  "height": 853,
+  "page": "https://commons.wikimedia.org/wiki/File:Aljibe_Almer%C3%ADa.jpg",
+  "author": "JamesNarmer",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "mercado": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Mercado_Central_Almer%C3%ADa.JPG/960px-Mercado_Central_Almer%C3%ADa.JPG",
+  "width": 640,
+  "height": 853,
+  "page": "https://commons.wikimedia.org/wiki/File:Mercado_Central_Almer%C3%ADa.JPG",
+  "author": "Schumi4ever",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "museo-almeria": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Fachada_Museo_Almer%C3%ADa.jpg/960px-Fachada_Museo_Almer%C3%ADa.jpg",
+  "width": 640,
+  "height": 426,
+  "page": "https://commons.wikimedia.org/wiki/File:Fachada_Museo_Almer%C3%ADa.jpg",
+  "author": "Museo de Almeria",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "chanca": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Pescader%C3%ADa_IMG_20180507_110516_%2841238219295%29.jpg/960px-Pescader%C3%ADa_IMG_20180507_110516_%2841238219295%29.jpg",
+  "width": 640,
+  "height": 480,
+  "page": "https://commons.wikimedia.org/wiki/File:Pescader%C3%ADa_IMG_20180507_110516_(41238219295).jpg",
+  "author": "Ismael Olea",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "museo-guitarra": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Museo_de_La_Guitarra._Almeria.jpg/960px-Museo_de_La_Guitarra._Almeria.jpg",
+  "width": 640,
+  "height": 427,
+  "page": "https://commons.wikimedia.org/wiki/File:Museo_de_La_Guitarra._Almeria.jpg",
+  "author": "Elenaguiadealmeria",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "paseo": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Paseo_personalizado.jpg/960px-Paseo_personalizado.jpg",
+  "width": 640,
+  "height": 482,
+  "page": "https://commons.wikimedia.org/wiki/File:Paseo_personalizado.jpg",
+  "author": "Urci dream",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "rambla": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Rambla_Almer%C3%ADa.jpg/960px-Rambla_Almer%C3%ADa.jpg",
+  "width": 640,
+  "height": 479,
+  "page": "https://commons.wikimedia.org/wiki/File:Rambla_Almer%C3%ADa.jpg",
+  "author": "Matías!",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "plaza-toros": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Alm04AlmeriaArena_%28cropped%29.jpg/960px-Alm04AlmeriaArena_%28cropped%29.jpg",
+  "width": 640,
+  "height": 371,
+  "page": "https://commons.wikimedia.org/wiki/File:Alm04AlmeriaArena_(cropped).jpg",
+  "author": "Ziegler175",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "estadio": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Estad.almeria.mediterraneum.jpg/960px-Estad.almeria.mediterraneum.jpg",
+  "width": 640,
+  "height": 480,
+  "page": "https://commons.wikimedia.org/wiki/File:Estad.almeria.mediterraneum.jpg",
+  "author": "Neru",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "santa-ana": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Castillo_de_Santa_Ana_en_Roquetas.jpg/960px-Castillo_de_Santa_Ana_en_Roquetas.jpg",
+  "width": 640,
+  "height": 349,
+  "page": "https://commons.wikimedia.org/wiki/File:Castillo_de_Santa_Ana_en_Roquetas.jpg",
+  "author": "Informagico",
+  "license": "CC BY-SA 3.0 es",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/es/deed.en"
+ },
+ "aguadulce": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Aguadulce%2C_en_Almer%C3%ADa_%28Espa%C3%B1a%29.jpg/960px-Aguadulce%2C_en_Almer%C3%ADa_%28Espa%C3%B1a%29.jpg",
+  "width": 640,
+  "height": 360,
+  "page": "https://commons.wikimedia.org/wiki/File:Aguadulce,_en_Almer%C3%ADa_(Espa%C3%B1a).jpg",
+  "author": "Metrodom",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "el-alquian": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/El_Alqui%C3%A1n.jpg/960px-El_Alqui%C3%A1n.jpg",
+  "width": 640,
+  "height": 482,
+  "page": "https://commons.wikimedia.org/wiki/File:El_Alqui%C3%A1n.jpg",
+  "author": "Urci dream",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "retamar": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Plaza_del_Mar_2.jpg/960px-Plaza_del_Mar_2.jpg",
+  "width": 640,
+  "height": 480,
+  "page": "https://commons.wikimedia.org/wiki/File:Plaza_del_Mar_2.jpg",
+  "author": "Olea",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "faro-cabo-gata": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Faro_de_Cabo_de_Gata.JPG/960px-Faro_de_Cabo_de_Gata.JPG",
+  "width": 640,
+  "height": 427,
+  "page": "https://commons.wikimedia.org/wiki/File:Faro_de_Cabo_de_Gata.JPG",
+  "author": "Benreis",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "salinas": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Lugares_m%C3%A1gicos_del_Cabo_de_Gata_13%2C_Las_Salinas.jpg/960px-Lugares_m%C3%A1gicos_del_Cabo_de_Gata_13%2C_Las_Salinas.jpg",
+  "width": 640,
+  "height": 427,
+  "page": "https://commons.wikimedia.org/wiki/File:Lugares_m%C3%A1gicos_del_Cabo_de_Gata_13,_Las_Salinas.jpg",
+  "author": "Pamelaestertorres",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "monsul": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/K%C3%BCste_bei_Monsul14.jpg/960px-K%C3%BCste_bei_Monsul14.jpg",
+  "width": 640,
+  "height": 465,
+  "page": "https://commons.wikimedia.org/wiki/File:K%C3%BCste_bei_Monsul14.jpg",
+  "author": "Nikater",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "genoveses": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Panor%C3%A1mica_-_Playa_de_los_Genoveses_-_panoramio.jpg/960px-Panor%C3%A1mica_-_Playa_de_los_Genoveses_-_panoramio.jpg",
+  "width": 640,
+  "height": 295,
+  "page": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_-_Playa_de_los_Genoveses_-_panoramio.jpg",
+  "author": "isol",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "rodalquilar": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Rodalquilar_24J_02.jpg/960px-Rodalquilar_24J_02.jpg",
+  "width": 640,
+  "height": 480,
+  "page": "https://commons.wikimedia.org/wiki/File:Rodalquilar_24J_02.jpg",
+  "author": "Veinticuatro de Jahén",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "cala-san-pedro": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Cala_San_Pedro.jpg/960px-Cala_San_Pedro.jpg",
+  "width": 640,
+  "height": 480,
+  "page": "https://commons.wikimedia.org/wiki/File:Cala_San_Pedro.jpg",
+  "author": "Belenxi",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "san-jose": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/San_Jos%C3%A9%2C_en_el_municipio_de_N%C3%ADjar_%28Almer%C3%ADa%2C_Espa%C3%B1a%29.jpg/960px-San_Jos%C3%A9%2C_en_el_municipio_de_N%C3%ADjar_%28Almer%C3%ADa%2C_Espa%C3%B1a%29.jpg",
+  "width": 640,
+  "height": 360,
+  "page": "https://commons.wikimedia.org/wiki/File:San_Jos%C3%A9,_en_el_municipio_de_N%C3%ADjar_(Almer%C3%ADa,_Espa%C3%B1a).jpg",
+  "author": "Benreis",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "vela-blanca": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Torre_de_la_Vela_Blanca_%281%29.JPG/960px-Torre_de_la_Vela_Blanca_%281%29.JPG",
+  "width": 640,
+  "height": 427,
+  "page": "https://commons.wikimedia.org/wiki/File:Torre_de_la_Vela_Blanca_(1).JPG",
+  "author": "Falconaumanni",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "geoda-pulpi": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/GEODA400.jpg/960px-GEODA400.jpg",
+  "width": 640,
+  "height": 640,
+  "page": "https://commons.wikimedia.org/wiki/File:GEODA400.jpg",
+  "author": "JesusMorillasR",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "villaricos": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Villaricos%2C_en_Almer%C3%ADa_%28Espa%C3%B1a%29.jpg/960px-Villaricos%2C_en_Almer%C3%ADa_%28Espa%C3%B1a%29.jpg",
+  "width": 640,
+  "height": 426,
+  "page": "https://commons.wikimedia.org/wiki/File:Villaricos,_en_Almer%C3%ADa_(Espa%C3%B1a).jpg",
+  "author": "Unzurrunzaga",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "castillo-tabernas": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Tabernas_castell.jpg/960px-Tabernas_castell.jpg",
+  "width": 640,
+  "height": 427,
+  "page": "https://commons.wikimedia.org/wiki/File:Tabernas_castell.jpg",
+  "author": "Araceli Merino",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "plataforma-solar": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Plataforma_Solar.jpg/960px-Plataforma_Solar.jpg",
+  "width": 640,
+  "height": 211,
+  "page": "https://commons.wikimedia.org/wiki/File:Plataforma_Solar.jpg",
+  "author": "Mboch",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "velez-blanco": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Parque_natural_de_Sierra_Mar%C3%ADa-Los_V%C3%A9lez_-_WLE_Spain_2015.jpg/960px-Parque_natural_de_Sierra_Mar%C3%ADa-Los_V%C3%A9lez_-_WLE_Spain_2015.jpg",
+  "width": 640,
+  "height": 461,
+  "page": "https://commons.wikimedia.org/wiki/File:Parque_natural_de_Sierra_Mar%C3%ADa-Los_V%C3%A9lez_-_WLE_Spain_2015.jpg",
+  "author": "Raul",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "letreros": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Cueva_de_los_Letreros._Panel_7._Detalle.JPG/960px-Cueva_de_los_Letreros._Panel_7._Detalle.JPG",
+  "width": 640,
+  "height": 427,
+  "page": "https://commons.wikimedia.org/wiki/File:Cueva_de_los_Letreros._Panel_7._Detalle.JPG",
+  "author": "Nachosan",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "sierra-maria": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/20141218_-_Sierra_de_Maria-Los_Velez_Natural_Park_-_Air_Photo_%28West_Side%29_by_sebaso.jpg/960px-20141218_-_Sierra_de_Maria-Los_Velez_Natural_Park_-_Air_Photo_%28West_Side%29_by_sebaso.jpg",
+  "width": 640,
+  "height": 427,
+  "page": "https://commons.wikimedia.org/wiki/File:20141218_-_Sierra_de_Maria-Los_Velez_Natural_Park_-_Air_Photo_(West_Side)_by_sebaso.jpg",
+  "author": "Sebaso",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "calar-alto": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Bacares09.jpg/960px-Bacares09.jpg",
+  "width": 640,
+  "height": 480,
+  "page": "https://commons.wikimedia.org/wiki/File:Bacares09.jpg",
+  "author": "Digigalos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "karst-sorbas": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Sorbas_cueva.jpg",
+  "width": 640,
+  "height": 960,
+  "page": "https://commons.wikimedia.org/wiki/File:Sorbas_cueva.jpg",
+  "author": "The original uploader was Jsanchezes at Spanish Wikipedia.",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "sorbas": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Sorbas_%28Almer%C3%ADa%29.jpg/960px-Sorbas_%28Almer%C3%ADa%29.jpg",
+  "width": 640,
+  "height": 360,
+  "page": "https://commons.wikimedia.org/wiki/File:Sorbas_(Almer%C3%ADa).jpg",
+  "author": "Schumi4ever",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "millares": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Los_Millares_recreacion_cuadro.jpg/960px-Los_Millares_recreacion_cuadro.jpg",
+  "width": 640,
+  "height": 462,
+  "page": "https://commons.wikimedia.org/wiki/File:Los_Millares_recreacion_cuadro.jpg",
+  "author": "Jose Mª Yuste, de la fotografía (Tuor123). Miguel Salvatierra Cuenca, autor de l",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "almerimar": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Holiday_village_from_above_%289616114146%29.jpg/960px-Holiday_village_from_above_%289616114146%29.jpg",
+  "width": 640,
+  "height": 401,
+  "page": "https://commons.wikimedia.org/wiki/File:Holiday_village_from_above_(9616114146).jpg",
+  "author": "Steve Slater",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "finana": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Menuda_Fotaza_20210321_134342_04.jpg/960px-Menuda_Fotaza_20210321_134342_04.jpg",
+  "width": 640,
+  "height": 480,
+  "page": "https://commons.wikimedia.org/wiki/File:Menuda_Fotaza_20210321_134342_04.jpg",
+  "author": "Ismael Olea",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "cabo-gata": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Arrecife_de_las_Sirenas.jpg/960px-Arrecife_de_las_Sirenas.jpg",
+  "width": 640,
+  "height": 428,
+  "page": "https://commons.wikimedia.org/wiki/File:Arrecife_de_las_Sirenas.jpg",
+  "author": "Martyn Thompson (Cabo de Gata Photography)",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+ },
+ "minihollywood": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Town_square_in_Mini_Hollywood.jpg/960px-Town_square_in_Mini_Hollywood.jpg",
+  "width": 640,
+  "height": 359,
+  "page": "https://commons.wikimedia.org/wiki/File:Town_square_in_Mini_Hollywood.jpg",
+  "author": "Emilio del Prado",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "castillo-cuevas": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Panorama_Interior_del_Castillo_del_Marqu%C3%A9s_de_Los_V%C3%A9lez.tif/lossless-page1-960px-Panorama_Interior_del_Castillo_del_Marqu%C3%A9s_de_Los_V%C3%A9lez.tif.png",
+  "width": 640,
+  "height": 234,
+  "page": "https://commons.wikimedia.org/wiki/File:Panorama_Interior_del_Castillo_del_Marqu%C3%A9s_de_Los_V%C3%A9lez.tif",
+  "author": "José Guerrero Rodrríguez",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "carboneras": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Carboneras_-_018_%2830064203653%29.jpg/960px-Carboneras_-_018_%2830064203653%29.jpg",
+  "width": 640,
+  "height": 425,
+  "page": "https://commons.wikimedia.org/wiki/File:Carboneras_-_018_(30064203653).jpg",
+  "author": "Luis Rogelio HM",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ }
+}
