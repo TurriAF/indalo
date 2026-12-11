@@ -1,10 +1,19 @@
 // Servicios para el panel «Servicios»: data/osm-services.json + carriles bici de data/osm.json → src/data/services.json
-import { readFileSync, writeFileSync } from 'node:fs'
-import { BBOX } from '../render/area.js'
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { BBOX, PROVINCE } from '../render/area.js'
 
 const round = (n) => Math.round(n * 1e5) / 1e5
 const inside = ([lon, lat]) => lon >= BBOX.west && lon <= BBOX.east && lat >= BBOX.south && lat <= BBOX.north
 const svc = JSON.parse(readFileSync(new URL('../data/osm-services.json', import.meta.url)))
+// Resto de la provincia (scripts/pbf-services.mjs): se añade lo que cae fuera de la zona de Almería
+const provFile = new URL('../data/osm-services-provincia.json', import.meta.url)
+const inProvince = ([lon, lat]) => lon >= PROVINCE.west && lon <= PROVINCE.east && lat >= PROVINCE.south && lat <= PROVINCE.north
+if (existsSync(provFile)) {
+  for (const e of JSON.parse(readFileSync(provFile)).elements) {
+    const lon = e.lon ?? e.center?.lon, lat = e.lat ?? e.center?.lat
+    if (!inside([lon, lat])) svc.elements.push({ ...e, outside: true })
+  }
+}
 
 function category(t) {
   if (t.highway === 'bus_stop') return 'bus'
@@ -23,7 +32,7 @@ for (const e of svc.elements) {
   const t = e.tags ?? {}
   const cat = category(t)
   const lon = e.lon ?? e.center?.lon, lat = e.lat ?? e.center?.lat
-  if (!cat || lon == null || !inside([lon, lat])) continue
+  if (!cat || lon == null || !(e.outside ? inProvince([lon, lat]) : inside([lon, lat]))) continue
   const key = `${cat}${round(lon)}${round(lat)}`
   if (seen.has(key)) continue
   seen.add(key)

@@ -33,4 +33,6 @@ export const PALETTE = {
   wall: '#b07a45',
   wallWash: '#d8a368',
   contour: '#a0714a',
+  protected: '#4f7a3a', // espacios protegidos
+  border: '#7a4a5e', // límite de la provincia
 }

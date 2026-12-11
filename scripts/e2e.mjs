@@ -59,6 +59,34 @@ await test('el mapa carga sus teselas, también el detalle de z17', async (page)
   expect(detail.length === before, 'se piden teselas de detalle en pleno campo')
 })
 
+await test('al alejarse se ve la provincia, y Mojácar tiene detalle pero la sierra no', async (page) => {
+  const tiles = []
+  page.on('response', (r) => r.url().includes('/tiles/') && r.ok() && tiles.push(r.url()))
+  await page.goto(`${BASE}/?hora=12:00&cielo=claro`)
+  await mapReady(page)
+  await page.evaluate(() => window.__indaloMap.jumpTo({ center: [-2.35, 37.25], zoom: 9.3 }))
+  await mapReady(page)
+  const z = await page.evaluate(() => window.__indaloMap.getZoom())
+  expect(z < 10, `no deja alejarse hasta la provincia (zoom ${z.toFixed(2)})`)
+  expect(tiles.some((u) => /\/tiles\/(9|10)\//.test(u)), 'no se cargan las teselas de la provincia')
+  await page.evaluate(() => window.__indaloMap.jumpTo({ center: [-1.8505, 37.1415], zoom: 17.2 }))
+  await mapReady(page)
+  expect(tiles.some((u) => u.includes('/tiles/17/')), 'no hay detalle en el casco de Mojácar')
+  const before = tiles.filter((u) => u.includes('/tiles/17/')).length
+  await page.evaluate(() => window.__indaloMap.jumpTo({ center: [-2.95, 37.10], zoom: 17.2 }))
+  await mapReady(page)
+  expect(tiles.filter((u) => u.includes('/tiles/17/')).length === before, 'se piden teselas de detalle en plena sierra')
+})
+
+await test('se abre la ficha de un lugar de la provincia desde su marcador', async (page) => {
+  await page.goto(`${BASE}/?hora=12:00&cielo=claro`)
+  await mapReady(page)
+  await page.evaluate(() => window.__indaloMap.jumpTo({ center: [-2.09842, 37.69102], zoom: 15 }))
+  await mapReady(page)
+  await page.locator('.marca[data-id="velez-blanco"]').click()
+  await page.getByRole('heading', { name: /Vélez-Blanco/ }).first().waitFor({ timeout: 5000 })
+})
+
 await test('la bienvenida sale la primera vez y deja el foco en la barra al cerrarla', async (page) => {
   await page.goto(`${BASE}/?cielo=claro`)
   await page.getByRole('heading', { name: 'Almería, dibujada a mano' }).waitFor()

@@ -5,7 +5,7 @@ import route from '../src/data/tourRoute.json'
 import { towns, streets } from '../src/data/streets.json'
 import lamps from '../src/data/lamps.json'
 import { search, normalize } from '../src/search.js'
-import { BBOX } from '../render/area.js'
+import { BBOX, PROVINCE } from '../render/area.js'
 
 const inBox = ([lon, lat]) => lon >= BBOX.west && lon <= BBOX.east && lat >= BBOX.south && lat <= BBOX.north
 const near = (a, b) => Math.hypot((a[0] - b[0]) * 89000, (a[1] - b[1]) * 111000)
@@ -64,7 +64,8 @@ describe('buscador', () => {
     for (const name of ['Roquetas de Mar', 'Aguadulce', 'Benahadux', 'Huércal de Almería', 'Retamar']) {
       expect(towns.some(([n]) => n === name), name).toBe(true)
     }
-    expect(search('huercal')[0]).toMatchObject({ kind: 'place', id: 'huercal' })
+    // Hay dos Huércal: el del área de Almería y Huércal-Overa
+    expect(search('huercal').slice(0, 2).map((r) => r.id).sort()).toEqual(['huercal', 'huercal-overa'])
     expect(search('gangosa')[0]).toMatchObject({ kind: 'town', name: 'La Gangosa' })
     // sin repetidos: Roquetas sale una vez como lugar, no también como pueblo
     expect(search('roquetas de mar').filter((r) => r.name === 'Roquetas de Mar')).toHaveLength(1)
@@ -76,8 +77,17 @@ describe('buscador', () => {
   })
 
   it('el índice de calles y las farolas están dentro del mapa', () => {
-    expect(streets.length).toBeGreaterThan(2000)
-    expect(streets.every(([n, x, y, town]) => n && town && inBox([x, y]))).toBe(true)
+    // Calles de la zona de Almería y de los cascos de la provincia; las farolas, solo en la zona de Almería
+    const inProvince = ([x, y]) => x >= PROVINCE.west && x <= PROVINCE.east && y >= PROVINCE.south && y <= PROVINCE.north
+    expect(streets.length).toBeGreaterThan(5000)
+    expect(streets.every(([n, x, y, town]) => n && town && inProvince([x, y]))).toBe(true)
     expect(lamps.every(inBox)).toBe(true)
+  })
+
+  it('encuentra pueblos y calles de la provincia', () => {
+    expect(towns.length).toBeGreaterThan(150)
+    expect(search('mojacar')[0].name).toMatch(/Mojácar/)
+    expect(search('velez blanco').some((r) => /Vélez-Blanco/.test(r.name))).toBe(true)
+    expect(streets.some(([, , , town]) => town === 'Mojácar')).toBe(true)
   })
 })

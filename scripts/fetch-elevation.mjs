@@ -1,14 +1,18 @@
 // Alturas de Almería a partir de las teselas públicas «Terrain Tiles» de AWS (formato Terrarium, zoom 14).
 // Se decodifican en un canvas de Edge y se remuestrean a una rejilla regular: data/elevation.json
+// Con «provincia»: toda la provincia, más basta (zoom 11, rejilla de ~200 m) → data/elevation-provincia.json
 import { writeFile } from 'node:fs/promises'
 import { chromium } from 'file:///C:/Users/turri/Desktop/accesa/node_modules/playwright-core/index.mjs'
-import { BBOX } from '../render/area.js'
+import { BBOX, PROVINCE } from '../render/area.js'
 import { mercator } from '../render/geo.js'
 
-const Z = 14
-const STEP = 0.0004 // ~35-45 m
-const margin = 0.004
-const west = BBOX.west - margin, east = BBOX.east + margin, south = BBOX.south - margin, north = BBOX.north + margin
+const province = process.argv[2] === 'provincia'
+const AREA = province ? PROVINCE : BBOX
+const Z = province ? 11 : 14
+const STEP = province ? 0.002 : 0.0004 // ~200 m o ~35-45 m
+const margin = province ? 0.02 : 0.004
+const OUT = province ? '../data/elevation-provincia.json' : '../data/elevation.json'
+const west = AREA.west - margin, east = AREA.east + margin, south = AREA.south - margin, north = AREA.north + margin
 const n = 2 ** Z
 const [mx0, my0] = mercator(west, north)
 const [mx1, my1] = mercator(east, south)
@@ -64,5 +68,5 @@ const cols = Math.ceil((east - west) / STEP) + 1
 const rows = Math.ceil((north - south) / STEP) + 1
 const values = []
 for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) values.push(Math.round(sample(west + c * STEP, north - r * STEP) * 10) / 10)
-await writeFile(new URL('../data/elevation.json', import.meta.url), JSON.stringify({ west, north, step: STEP, cols, rows, values, source: 'AWS Terrain Tiles (Terrarium)' }))
+await writeFile(new URL(OUT, import.meta.url), JSON.stringify({ west, north, step: STEP, cols, rows, values, source: 'AWS Terrain Tiles (Terrarium)' }))
 console.log('rejilla', cols, 'x', rows, 'min', values.reduce((a, b) => Math.min(a, b)), 'max', values.reduce((a, b) => Math.max(a, b)))

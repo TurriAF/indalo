@@ -1,8 +1,10 @@
-// A partir de data/elevation.json calcula el sombreado de las laderas y las curvas de nivel (data/terrain.json)
+// A partir de data/elevation.json calcula el sombreado de las laderas y las curvas de nivel (data/terrain.json).
+// Con «provincia»: data/elevation-provincia.json → data/terrain-provincia.json, curvas cada 100 m
 import { readFile, writeFile } from 'node:fs/promises'
 import { mercator } from '../render/geo.js'
 
-const el = JSON.parse(await readFile(new URL('../data/elevation.json', import.meta.url), 'utf8'))
+const province = process.argv[2] === 'provincia'
+const el = JSON.parse(await readFile(new URL(province ? '../data/elevation-provincia.json' : '../data/elevation.json', import.meta.url), 'utf8'))
 const { west, north, step, cols, rows } = el
 const v = el.values.map((x) => (x == null || Number.isNaN(x) ? 0 : Math.max(0, x)))
 const at = (c, r) => v[Math.min(rows - 1, Math.max(0, r)) * cols + Math.min(cols - 1, Math.max(0, c))]
@@ -21,7 +23,7 @@ const smooth = v.map((_, i) => {
 const sat = (c, r) => smooth[Math.min(rows - 1, Math.max(0, r)) * cols + Math.min(cols - 1, Math.max(0, c))]
 
 // Sombreado: luz desde el noroeste a 45°. Celda ≈ step grados → metros
-const dx = step * 111320 * Math.cos((36.84 * Math.PI) / 180), dy = step * 110574
+const dx = step * 111320 * Math.cos(((province ? 37.3 : 36.84) * Math.PI) / 180), dy = step * 110574
 const azMath = ((360 - 315 + 90) * Math.PI) / 180, zen = (45 * Math.PI) / 180 // fórmula estándar de sombreado
 const shade = []
 for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
@@ -91,8 +93,9 @@ const r8 = (n) => Math.round(n * 1e8) / 1e8
 const toMerc = ([c, r]) => mercator(west + c * step, north - r * step).map(r8)
 const max = smooth.reduce((a, b) => Math.max(a, b))
 const lines = []
-for (let level = 20; level < max; level += 20) {
+const EVERY = province ? 100 : 20
+for (let level = EVERY; level < max; level += EVERY) {
   for (const l of contours(level)) lines.push({ e: level, pts: chaikin(chaikin(l)).map(toMerc) })
 }
-await writeFile(new URL('../data/terrain.json', import.meta.url), JSON.stringify({ west, north, step, cols, rows, shade, contours: lines }))
+await writeFile(new URL(province ? '../data/terrain-provincia.json' : '../data/terrain.json', import.meta.url), JSON.stringify({ west, north, step, cols, rows, shade, contours: lines }))
 console.log('curvas:', lines.length, 'altura máx:', Math.round(max))

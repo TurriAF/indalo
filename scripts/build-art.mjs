@@ -194,6 +194,180 @@ ${palm(60, 100, 0.8)}`),
 <path d="M80 52 v-20" fill="none" stroke-width="1.6"/>
 <path d="M80 32 h16 l-3 4 l3 4 h-16" fill="#c8323a" stroke-width="1.4"/>
 <path d="M85 33 v6 M90 33 v6" fill="none" stroke="${C.white}" stroke-width="1.6"/>`),
+
+  // ── Provincia ─────────────────────────────────────────────
+  faro: wrap(61, `
+<path d="M0 104 C30 98 50 100 80 104 C110 100 130 98 160 104 L160 118 L0 118 Z" fill="${C.sea}"/>
+<path d="M10 108 q8 -3 16 0 M60 112 q8 -3 16 0 M118 109 q8 -3 16 0" fill="none" stroke="${C.seaLine}" stroke-width="1.2"/>
+<path d="M30 104 C40 80 62 70 84 68 C104 70 118 84 128 104 Z" fill="#9c7a62"/>
+<path d="M44 92 l8 -4 M70 84 l10 -2 M100 88 l8 4" fill="none" stroke-width="1.1"/>
+<path d="M126 104 l6 -10 l5 4 l3 6 Z M140 104 l4 -14 l6 6 l2 8 Z" fill="#8a6a54"/>
+<path d="M72 70 L74 30 L90 30 L92 70 Z" fill="${C.white}"/>
+<path d="M73 52 h18" fill="none" stroke-width="1.2"/>
+<rect x="70" y="26" width="24" height="5" fill="${C.ochreDark}"/>
+<rect x="74" y="14" width="16" height="12" fill="${C.sky}"/>
+<path d="M72 14 L82 6 L92 14 Z" fill="${C.terra}"/>
+<path d="M90 19 l20 -6 M90 21 l20 4" fill="none" stroke="${C.sky}" stroke-width="2"/>
+<path d="M58 70 h16 v-10 h-16 Z M90 70 h16 v-12 h-16 Z" fill="${C.white}"/>
+<path d="M78 70 v-8 a4 4 0 0 1 8 0 v8" fill="${C.ochreDark}"/>`),
+
+  monsul: wrap(67, `
+<path d="M0 96 C40 94 90 98 160 94 L160 118 L0 118 Z" fill="${C.sea}"/>
+<path d="M14 106 q8 -3 16 0 M70 110 q8 -3 16 0" fill="none" stroke="${C.seaLine}" stroke-width="1.2"/>
+<path d="M0 98 C30 92 60 92 96 96 C120 98 140 100 160 98 L160 104 C120 106 60 104 0 104 Z" fill="${C.sand}"/>
+<path d="M96 96 C108 70 132 58 158 60 L160 98 Z" fill="${C.sand}"/>
+<path d="M112 84 q14 -10 30 -12 M120 92 q12 -8 28 -10" fill="none" stroke-width="1.1"/>
+<path d="M22 98 C24 76 34 56 52 50 C66 46 76 54 74 64 C72 70 64 70 62 64 C66 60 62 56 56 58 C46 64 46 82 48 98 Z" fill="#7b6556"/>
+<path d="M30 92 q6 -16 14 -28 M38 96 q2 -14 8 -24" fill="none" stroke-width="1.1"/>
+<circle cx="126" cy="28" r="9" fill="${C.sky}" stroke-width="1.4"/>`),
+
+  rodalquilar: wrap(71, `
+<path d="M0 116 C20 70 50 46 92 40 C126 38 148 60 160 82 L160 116 Z" fill="#c9a58a"/>
+<path d="M30 104 h40 v-8 h-30 Z M44 90 h40 v-8 h-30 Z M58 76 h38 v-8 h-28 Z M72 62 h34 v-8 h-24 Z" fill="${C.warm}"/>
+<path d="M36 104 v-6 M50 104 v-6 M60 90 v-6 M72 90 v-6 M74 76 v-6 M86 76 v-6 M88 62 v-6" fill="none" stroke-width="1.2"/>
+<rect x="114" y="34" width="8" height="40" fill="${C.ochreDark}"/>
+<path d="M112 34 h12" fill="none"/>
+<path d="M118 30 q-6 -8 2 -14 q8 -6 2 -14" fill="none" stroke="#9a8a80" stroke-width="2"/>
+<path d="M126 92 l3 -6 l3 6 l-3 6 Z M140 100 l2 -4 l2 4 l-2 4 Z M18 110 l2 -4 l2 4 l-2 4 Z" fill="${C.sky}" stroke-width="1.2"/>`),
+
+  nijar: wrap(73, `
+<path d="M0 116 C24 76 60 56 104 52 C134 52 150 70 160 90 L160 116 Z" fill="${C.sand}"/>
+<path d="M30 100 h22 v-16 h-22 Z M50 92 h18 v-20 h-18 Z M68 86 h22 v-18 h-22 Z M88 80 h18 v-16 h-18 Z" fill="${C.white}"/>
+<rect x="98" y="46" width="10" height="20" fill="${C.white}"/>
+<path d="M97 46 L103 38 L109 46 Z" fill="${C.terra}"/>
+<path d="M36 100 v-6 M56 92 v-6 M76 86 v-6 M94 80 v-6" fill="none" stroke-width="1.2"/>
+<path d="M112 72 h34 v34 h-34 Z" fill="${C.terra}"/>
+<path d="M112 78 h34 M112 84 h34 M112 90 h34 M112 96 h34 M112 102 h34" fill="none" stroke-width="2.4"/>
+<path d="M112 80 h34" fill="none" stroke="${C.sea}" stroke-width="3"/>
+<path d="M112 92 h34" fill="none" stroke="${C.green}" stroke-width="3"/>
+<path d="M112 100 h34" fill="none" stroke="${C.sky}" stroke-width="3"/>
+<path d="M110 72 h38" fill="none" stroke-width="2"/>
+<path d="M14 110 C8 96 14 86 22 86 C30 86 36 96 30 110 Z" fill="${C.terra}"/>
+<path d="M16 86 h12 v-4 h-12 Z" fill="${C.ochreDark}"/>
+<path d="M16 96 q6 4 12 0" fill="none" stroke="${C.white}" stroke-width="1.4"/>`),
+
+  mojacar: wrap(79, `
+<path d="M0 116 C20 80 50 50 84 44 C118 42 144 70 160 100 L160 116 Z" fill="${C.sand}"/>
+<path d="M30 102 h20 v-14 h-20 Z M46 94 h18 v-16 h-18 Z M60 86 h20 v-18 h-20 Z M78 78 h18 v-20 h-18 Z M94 86 h20 v-16 h-20 Z M110 96 h18 v-14 h-18 Z M64 102 h22 v-14 h-22 Z M90 104 h20 v-12 h-20 Z" fill="${C.white}"/>
+<path d="M36 102 v-5 M52 94 v-5 M68 86 v-6 M84 78 v-6 M100 86 v-5 M116 96 v-5 M72 102 v-5 M98 104 v-5" fill="none" stroke-width="1.2"/>
+<rect x="84" y="40" width="10" height="20" fill="${C.white}"/>
+<path d="M83 40 h12" fill="none"/>
+<g stroke="#c8693f" stroke-width="2.4" fill="none">
+<circle cx="130" cy="30" r="3.4"/>
+<path d="M130 34 v16 M120 38 h20 M130 50 l-6 10 M130 50 l6 10"/>
+<path d="M118 38 C118 22 142 22 142 38"/>
+</g>`),
+
+  geoda: wrap(83, `
+<path d="M6 116 C6 60 40 22 80 22 C120 22 154 60 154 116 Z" fill="#8a7466"/>
+<path d="M22 112 C22 70 48 40 80 40 C112 40 138 70 138 112 Z" fill="#cfe3ea"/>
+<path d="M30 110 L44 70 L52 110 Z M48 110 L60 54 L70 110 Z M66 110 L80 44 L92 110 Z M88 110 L100 58 L110 110 Z M106 110 L120 74 L128 110 Z" fill="${C.white}" stroke-width="1.3"/>
+<path d="M40 48 L58 62 L50 66 Z M120 50 L104 64 L112 68 Z M80 40 L78 60 L86 58 Z" fill="${C.white}" stroke-width="1.2"/>
+<path d="M60 54 L64 90 M80 44 L84 96 M100 58 L102 92" fill="none" stroke="#9cc4d2" stroke-width="1.2"/>`),
+
+  desierto: wrap(89, `
+<path d="M0 116 L0 76 C14 64 22 72 30 62 C40 50 50 66 60 56 C70 46 82 64 92 52 C104 40 116 60 128 50 C140 42 150 58 160 54 L160 116 Z" fill="#d9b98c"/>
+<path d="M10 116 L16 80 M26 116 L32 72 M44 116 L50 70 M120 116 L126 66 M138 116 L144 64 M150 116 L154 70" fill="none" stroke="#a5835e" stroke-width="1.2"/>
+<path d="M60 112 v-30 h12 v-6 h28 v6 h12 v30 Z" fill="${C.warm}"/>
+<path d="M58 82 h56" fill="none"/>
+<rect x="80" y="94" width="12" height="18" fill="${C.ochreDark}"/>
+<path d="M64 88 h10 v8 h-10 Z M98 88 h10 v8 h-10 Z" fill="${C.white}" stroke-width="1.2"/>
+<path d="M72 74 h28" fill="none" stroke-width="1.2"/>
+<path d="M30 112 v-22 M30 98 h-6 v-6 M30 102 h6 v-8" fill="none" stroke="${C.greenDark}" stroke-width="3"/>
+<circle cx="132" cy="24" r="10" fill="${C.sky}" stroke-width="1.4"/>`),
+
+  'castillo-velez': wrap(97, `
+<path d="M0 116 C20 96 34 84 50 80 C70 74 104 74 124 80 C140 86 150 98 160 116 Z" fill="#b49a7c"/>
+<path d="M36 86 L36 50 L124 50 L124 86 Z" fill="${C.warm}"/>
+<path d="${merlons(36, 124, 50, 5, 4, 4)}" fill="none"/>
+<rect x="96" y="22" width="26" height="64" fill="${C.warm}"/>
+<path d="${merlons(96, 122, 22, 4, 4, 3)}" fill="none"/>
+<rect x="28" y="40" width="14" height="46" fill="${C.ochre}"/>
+<path d="${merlons(28, 42, 40, 3, 3, 2.5)}" fill="none"/>
+<path d="M104 40 v-6 a5 5 0 0 1 10 0 v6 Z M56 70 v-6 a4 4 0 0 1 8 0 v6 Z M74 70 v-6 a4 4 0 0 1 8 0 v6 Z" fill="${C.ochreDark}"/>
+<path d="M96 60 h-10 l-6 26" fill="none" stroke-width="1.4"/>
+<path d="M10 112 h12 M132 110 h14 M60 104 h20" fill="none" stroke-width="1.1"/>`),
+
+  letreros: wrap(101, `
+<path d="M0 116 L0 20 C30 10 70 8 110 14 C134 18 150 26 160 34 L160 116 Z" fill="#b99272"/>
+<path d="M16 116 C16 80 22 56 44 46 C74 36 120 40 144 58 C150 70 152 92 152 116 Z" fill="#e3c9a4"/>
+<path d="M20 50 C60 34 120 34 150 56" fill="none" stroke-width="2.2"/>
+<g stroke="#a3361e" stroke-width="3" fill="none">
+<circle cx="84" cy="62" r="4"/>
+<path d="M84 67 v20 M70 72 h28 M84 87 l-7 12 M84 87 l7 12"/>
+<path d="M68 72 C68 52 100 52 100 72"/>
+</g>
+<g stroke="#a3361e" stroke-width="2" fill="none">
+<path d="M40 80 v14 M34 86 h12 M40 94 l-4 6 M40 94 l4 6"/>
+<path d="M118 84 l10 -6 l10 6 M122 82 v10 M134 82 v10 M120 92 h16"/>
+<circle cx="56" cy="64" r="5"/><path d="M56 56 v-4 M56 72 v4 M48 64 h-4 M64 64 h4"/>
+</g>`),
+
+  'calar-alto': wrap(103, `
+<path d="M0 116 L0 94 C24 70 44 66 64 70 C84 56 104 50 124 60 C140 66 152 78 160 86 L160 116 Z" fill="#a99b82"/>
+<path d="M0 116 L0 104 C30 92 60 96 90 100 C120 96 140 98 160 102 L160 116 Z" fill="${C.greenDark}"/>
+<path d="M54 66 v-14 h28 v14 Z" fill="${C.white}"/>
+<path d="M54 52 a14 14 0 0 1 28 0 Z" fill="${C.white}"/>
+<path d="M66 38 v12" fill="none" stroke-width="2.4"/>
+<path d="M96 58 v-10 h20 v10 Z" fill="${C.white}"/>
+<path d="M96 48 a10 10 0 0 1 20 0 Z" fill="${C.white}"/>
+<path d="M30 74 v-8 h14 v8 Z M30 66 a7 7 0 0 1 14 0 Z" fill="${C.white}"/>
+<path d="M120 22 l1.5 3 l3 1.5 l-3 1.5 l-1.5 3 l-1.5 -3 l-3 -1.5 l3 -1.5 Z M30 26 l1 2 l2 1 l-2 1 l-1 2 l-1 -2 l-2 -1 l2 -1 Z M84 16 l1 2 l2 1 l-2 1 l-1 2 l-1 -2 l-2 -1 l2 -1 Z" fill="${C.sky}" stroke-width="1"/>
+<path d="M140 30 a8 8 0 1 0 6 12 a6 6 0 1 1 -6 -12 Z" fill="${C.sky}" stroke-width="1.2"/>`),
+
+  marmol: wrap(107, `
+<path d="M0 116 L0 40 C40 30 100 28 160 36 L160 116 Z" fill="#c7bfb2"/>
+<path d="M10 116 v-14 h140 v14 M22 102 v-16 h116 v16 M36 86 v-16 h88 v16 M50 70 v-16 h60 v16" fill="${C.white}"/>
+<path d="M30 102 v-16 M60 102 v-16 M100 102 v-16 M44 86 v-16 M90 86 v-16 M70 70 v-16" fill="none" stroke-width="1.1"/>
+<path d="M18 112 h18 v-8 h-18 Z M120 112 h22 v-10 h-22 Z" fill="${C.white}"/>
+<path d="M124 52 v-30 h-30 M124 22 l-6 -6 M94 22 v16" fill="none" stroke="${C.terra}" stroke-width="2.4"/>
+<rect x="88" y="38" width="12" height="8" fill="${C.white}" stroke-width="1.4"/>`),
+
+  karst: wrap(109, `
+<path d="M0 116 L0 30 L44 26 L50 116 Z M110 116 L116 24 L160 30 L160 116 Z" fill="#ddd3c3"/>
+<path d="M6 40 h38 M4 56 h42 M6 72 h40 M4 90 h44 M116 38 h40 M114 56 h44 M114 74 h42 M112 92 h46" fill="none" stroke="#b5a893" stroke-width="1.2"/>
+<path d="M50 116 C58 96 66 90 80 88 C94 90 102 96 110 116 Z" fill="#c7b9a2"/>
+<path d="M56 116 C66 108 94 108 104 116 Z" fill="${C.sea}"/>
+<path d="M14 100 C14 88 30 88 30 100 Z" fill="#5b4a40"/>
+<path d="M128 70 C128 60 142 60 142 70 Z" fill="#5b4a40"/>
+<path d="M132 66 l2 4 M138 66 l-1 4" fill="none" stroke="${C.white}" stroke-width="1"/>
+<path d="M66 112 q6 -2 12 0 M84 112 q6 -2 12 0" fill="none" stroke="${C.seaLine}" stroke-width="1.1"/>
+<path d="M80 86 v-30" fill="none" stroke="${C.greenDark}" stroke-width="2"/>
+<path d="M80 60 q-8 -4 -12 2 M80 58 q8 -6 12 0 M80 64 q-6 0 -10 6" fill="none" stroke="${C.greenDark}" stroke-width="2"/>`),
+
+  millares: wrap(113, `
+<path d="M0 116 C30 80 60 66 100 64 C130 64 150 76 160 90 L160 116 Z" fill="#cdb48e"/>
+<path d="M14 112 C30 84 60 70 96 68" fill="none" stroke="#8d7155" stroke-width="5"/>
+<path d="M36 112 C50 92 70 82 98 80" fill="none" stroke="#8d7155" stroke-width="4"/>
+<path d="M58 112 C70 100 84 94 100 92" fill="none" stroke="#8d7155" stroke-width="3.4"/>
+<path d="M70 106 C70 98 84 98 84 106 Z M92 98 C92 90 106 90 106 98 Z M110 108 C110 100 124 100 124 108 Z" fill="${C.warm}"/>
+<path d="M130 74 C130 58 152 58 152 74 Z" fill="#b59b78"/>
+<path d="M138 74 v-6 h6 v6" fill="#5b4a40"/>
+<circle cx="40" cy="64" r="6" fill="${C.warm}"/>
+<path d="M36 70 h8 v4 h-8 Z" fill="${C.warm}"/>`),
+
+  laujar: wrap(127, `
+<path d="M0 116 L0 58 C20 40 40 36 60 44 C80 30 104 26 124 36 C140 44 152 50 160 56 L160 116 Z" fill="${C.greenDark}"/>
+<path d="M0 116 C30 94 60 86 90 86 C120 86 140 94 160 104 L160 116 Z" fill="${C.green}"/>
+<path d="M20 108 q6 -4 12 0 M40 104 q6 -4 12 0 M120 106 q6 -4 12 0 M138 110 q6 -4 12 0" fill="none" stroke="${C.greenDark}" stroke-width="1.6"/>
+<path d="M54 92 h20 v-14 h-20 Z M72 88 h18 v-16 h-18 Z M92 92 h20 v-14 h-20 Z" fill="${C.white}"/>
+<rect x="80" y="44" width="12" height="28" fill="${C.warm}"/>
+<path d="M78 44 h16 L86 34 Z" fill="${C.terra}"/>
+<path d="M84 54 v-4 a2 2 0 0 1 4 0 v4" fill="none" stroke-width="1.2"/>
+<path d="M60 92 v-6 M78 88 v-6 M98 92 v-6" fill="none" stroke-width="1.2"/>
+<path d="M30 52 l4 -10 l4 10 Z M130 46 l4 -10 l4 10 Z M144 52 l4 -10 l4 10 Z" fill="#5f7d43" stroke-width="1.2"/>`),
+
+  perdigones: wrap(131, `
+<path d="M0 104 C40 100 90 104 160 100 L160 118 L0 118 Z" fill="${C.sea}"/>
+<path d="M100 110 q8 -3 16 0 M130 106 q8 -3 16 0" fill="none" stroke="${C.seaLine}" stroke-width="1.2"/>
+<path d="M0 106 C20 100 50 98 90 102 L90 116 L0 116 Z" fill="${C.sand}"/>
+<path d="M56 104 L60 18 L74 18 L78 104 Z" fill="#c07a52"/>
+<path d="M58 40 h18 M58 62 h18 M57 84 h20" fill="none" stroke-width="1.2"/>
+<path d="M54 18 h26 v-6 h-26 Z" fill="#a8603d"/>
+<path d="M62 30 v4 M70 52 v4 M64 74 v4" fill="none" stroke-width="1.4"/>
+<path d="M14 104 h26 v-14 h-26 Z M84 104 h22 v-12 h-22 Z" fill="${C.white}"/>
+<path d="M12 90 h30 M82 92 h26" fill="none"/>
+<path d="M120 40 q8 -3 14 0 M110 30 q6 -2 10 0" fill="none" stroke-width="1.2"/>`),
 }
 
 await mkdir('public/art', { recursive: true })

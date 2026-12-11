@@ -18,3 +18,13 @@ public/tiles/
 
 # Local Netlify folder
 .netlify
+data/osm-provincia/
+data/provincia/
+data/layers-comarca/
+data/terrain-provincia.json
+data/elevation-provincia.json
+data/wiki/
+data/muestras/
+data/geofabrik/
+data/tile-list.json
+data/osm-services-provincia.json

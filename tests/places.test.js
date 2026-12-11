@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { existsSync } from 'node:fs'
 import { PLACES, CATEGORIES } from '../src/data/places.js'
-import { BBOX } from '../render/area.js'
+import { BBOX, PROVINCE } from '../render/area.js'
 
 describe('lugares', () => {
   it('hay unos veinte y sin ids repetidos', () => {
@@ -22,18 +22,27 @@ describe('lugares', () => {
     expect(p.source).toMatch(/^https:\/\/es\.wikipedia\.org\/wiki\//)
   })
 
-  it('todos están dentro de la zona dibujada', () => {
+  it('todos están dentro de la provincia dibujada', () => {
     for (const { id, coords: [lon, lat] } of PLACES) {
-      expect(lon, id).toBeGreaterThan(BBOX.west)
-      expect(lon, id).toBeLessThan(BBOX.east)
-      expect(lat, id).toBeGreaterThan(BBOX.south)
-      expect(lat, id).toBeLessThan(BBOX.north)
+      expect(lon, id).toBeGreaterThan(PROVINCE.west)
+      expect(lon, id).toBeLessThan(PROVINCE.east)
+      expect(lat, id).toBeGreaterThan(PROVINCE.south)
+      expect(lat, id).toBeLessThan(PROVINCE.north)
+    }
+  })
+
+  it('hay más de 40 lugares en el resto de la provincia, con fuente y texto en los dos idiomas', () => {
+    const outside = PLACES.filter(({ coords: [lon, lat] }) => lon < BBOX.west || lon > BBOX.east || lat < BBOX.south || lat > BBOX.north)
+    expect(outside.length).toBeGreaterThanOrEqual(40)
+    for (const p of outside) {
+      expect(p.source, p.id).toMatch(/^https:\/\/es\.wikipedia\.org\/wiki\//)
+      expect(p.text.es.length, p.id).toBe(p.text.en.length)
     }
   })
 
   it('cada ilustración existe', () => {
     const withArt = PLACES.filter((p) => p.art)
-    expect(withArt.length).toBe(13)
+    expect(withArt.length).toBe(28)
     for (const p of withArt) expect(existsSync(`public/art/${p.art}.svg`), p.art).toBe(true)
   })
 })

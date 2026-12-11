@@ -1,17 +1,21 @@
 // Lugares con historia. Textos propios (borrador pendiente de revisión por David), con su fuente en Wikipedia.
 // coords: [lon, lat] sacadas de OpenStreetMap. art: ilustración propia en /public/art/{art}.svg
+// Los del resto de la provincia están en places-provincia.js y se añaden al final.
+import { PROVINCE_PLACES } from './places-provincia.js'
 
 export const CATEGORIES = {
   monumento: { es: 'Monumentos', en: 'Monuments' },
   historia: { es: 'Historia viva', en: 'Living history' },
   barrio: { es: 'Calles y barrios', en: 'Streets and quarters' },
   cultura: { es: 'Museos y cultura', en: 'Museums and culture' },
-  pueblo: { es: 'Pueblos de alrededor', en: 'Nearby towns' },
+  naturaleza: { es: 'Naturaleza y costa', en: 'Nature and coast' },
+  cine: { es: 'Cine y desierto', en: 'Film and desert' },
+  pueblo: { es: 'Pueblos', en: 'Towns and villages' },
 }
 
 const wiki = (page) => `https://es.wikipedia.org/wiki/${page}`
 
-export const PLACES = [
+const CITY_PLACES = [
   {
     id: 'alcazaba',
     art: 'alcazaba',
@@ -714,3 +718,5 @@ export const PLACES = [
 ]
 
 export const placeById = (id) => PLACES.find((p) => p.id === id)
+
+export const PLACES = [...CITY_PLACES, ...PROVINCE_PLACES]

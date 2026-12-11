@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { coverZoom, artScale, MAX_ZOOM } from '../src/mapConfig.js'
+import { coverZoom, artScale, MAX_ZOOM, hasDetail } from '../src/mapConfig.js'
+import { closeSea, inRing, mergeLines } from '../render/sea.js'
 import { MIN_ZOOM } from '../render/area.js'
 import { mercator, unmercator, tileRange } from '../render/geo.js'
 import { BBOX } from '../render/area.js'
@@ -27,5 +28,27 @@ describe('mapa', () => {
     expect(artScale(12)).toBe(0.32)
     expect(artScale(16)).toBe(1)
     expect(artScale(19)).toBe(1.25)
+  })
+
+  it('con una pantalla normal se ve toda la provincia al alejarse', () => {
+    expect(coverZoom(1280, 800)).toBeLessThan(10.5)
+    expect(artScale(9)).toBe(0.24)
+  })
+
+  it('la lista de detalle va por zoom, columna y fila', () => {
+    const list = { 15: { 100: [7, 8] }, 17: { 400: [30] } }
+    expect(hasDetail(list, 15, 100, 8)).toBe(true)
+    expect(hasDetail(list, 16, 100, 8)).toBe(false)
+    expect(hasDetail(list, 17, 400, 31)).toBe(false)
+    expect(hasDetail(null, 17, 400, 30)).toBe(false)
+  })
+
+  it('cierra el mar por el borde de la caja, del lado del punto de mar', () => {
+    // Costa recta de oeste a este a media altura, en dos tramos que hay que unir; el mar, abajo
+    const coast = mergeLines([[[-1, 0.5], [0.5, 0.5]], [[0.5, 0.5], [2, 0.5]]])
+    expect(coast).toHaveLength(1)
+    const { ring } = closeSea(coast, [0, 0, 1, 1], [0.5, 0.9])
+    expect(inRing(ring, [0.5, 0.9])).toBe(true)
+    expect(inRing(ring, [0.5, 0.1])).toBe(false)
   })
 })

@@ -11,6 +11,9 @@ const ROAD = {
 const GREEN = new Set(['park', 'garden', 'grass', 'recreation_ground', 'meadow', 'village_green', 'cemetery', 'playground'])
 
 export function classify(t) {
+  // Escala de comarca: picos con nombre y espacios protegidos (parques naturales, parajes)
+  if (t.natural === 'peak') return t.name ? 'peak' : null
+  if ((t.boundary === 'protected_area' || t.boundary === 'national_park' || t.leisure === 'nature_reserve') && t.name) return 'protected'
   if (t.place && ['city', 'town', 'village'].includes(t.place) && t.name) return 'label-town'
   if (t.place && ['hamlet', 'suburb', 'neighbourhood', 'quarter'].includes(t.place) && t.name) return 'label-place'
   // El «mar de plástico»: invernaderos del Poniente y del Bajo Andarax
@@ -26,7 +29,7 @@ export function classify(t) {
   if (t.man_made === 'breakwater' || t.man_made === 'groyne' || t.man_made === 'pier') return 'pier'
   if (t.natural === 'beach' || t.natural === 'sand') return 'sand'
   if (t.natural === 'water' || t.waterway === 'canal' || t.waterway === 'dam' || t.landuse === 'basin' || t.landuse === 'reservoir') return 'water'
-  if (t.waterway === 'stream' || t.waterway === 'drain' || t.waterway === 'ditch' || t.waterway === 'river') return 'waterway'
+  if (t.waterway === 'wadi' || t.waterway === 'stream' || t.waterway === 'drain' || t.waterway === 'ditch' || t.waterway === 'river') return 'waterway'
   if (t.natural === 'heath' || t.natural === 'scrub' || t.natural === 'grassland' || t.natural === 'bare_rock' || t.natural === 'cliff') return 'scrub'
   if (t.natural === 'tree_row') return 'tree-row'
   if (t.natural === 'wood' || t.landuse === 'forest' || t.landuse === 'orchard') return 'trees'
@@ -35,7 +38,7 @@ export function classify(t) {
   if (GREEN.has(t.leisure) || GREEN.has(t.landuse)) return 'green'
   if (t.landuse === 'farmland' || t.landuse === 'vineyard') return 'farm'
   if (t.leisure === 'golf_course') return 'green'
-  if (['industrial', 'port', 'railway', 'construction', 'brownfield', 'greenfield'].includes(t.landuse)) return 'yard'
+  if (['industrial', 'port', 'railway', 'construction', 'brownfield', 'greenfield', 'quarry', 'landfill'].includes(t.landuse)) return 'yard'
   if (['residential', 'retail', 'commercial'].includes(t.landuse)) return 'urban'
   if (t.amenity === 'parking') return 'parking'
   if (['school', 'university', 'hospital'].includes(t.amenity)) return 'campus'

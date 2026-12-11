@@ -75,6 +75,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .z-lejos .marca .nombre { display: none; }
 /* Viendo toda la comarca, solo quedan los dibujos (pequeños) para no amontonar la ciudad */
 .z-comarca .marca-punto:not(.activa):not(.marca-pueblo) { display: none; }
+/* Vista de provincia: sin puntos y, en la zona de Almería, solo la Alcazaba */
+.z-provincia .marca-punto:not(.activa), .z-provincia .marca-ciudad:not(.activa) { display: none; }
 .map:not(.z-cerca) .marca-punto:not(.activa):not(:hover):not(:focus-visible) .nombre { display: none; }
 .marca:hover .nombre, .marca:focus-visible .nombre { display: block !important; z-index: 1; }
 

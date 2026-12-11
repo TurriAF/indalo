@@ -13,34 +13,106 @@
   import rough from '/node_modules/roughjs/bundled/rough.esm.js'
   import { drawTile } from '/render/draw.js'
 
-  // Las capas van por trozos (rejilla del zoom 11): se cargan cuando hacen falta y se guardan las últimas
-  const { z: CZ } = await (await fetch('/data/layers/index.json')).json()
+  // Capas por trozos: comarca lejos (rejilla z8, para z9–11), comarca cerca (rejilla z11) y detalle (rejilla z11,
+  // solo en la zona de Almería y los cascos urbanos). Se cargan cuando hacen falta y se guardan las últimas.
+  const json = (u) => fetch(u).then((r) => (r.ok ? r.json() : null))
+  const detIndex = await json('/data/layers/index.json')
+  const comIndex = await json('/data/layers-comarca/index.json')
+  const detKeys = new Set(detIndex.chunks)
+  const comKeys = { near: new Set(comIndex?.near.chunks ?? []), far: new Set(comIndex?.far.chunks ?? []) }
   const cache = new Map()
-  async function chunk(k) {
-    if (!cache.has(k)) {
-      cache.set(k, fetch(`/data/layers/${k}.json`).then((r) => r.json()).then((d) => ({ features: d.features, sea: d.features.find((f) => f.kind === 'sea')?.geom[0] })))
-      if (cache.size > 3) cache.delete(cache.keys().next().value)
+  function chunk(url) {
+    if (!cache.has(url)) {
+      cache.set(url, json(url).then((d) => d?.features ?? []))
+      if (cache.size > 8) cache.delete(cache.keys().next().value)
     }
-    return cache.get(k)
+    return cache.get(url)
   }
+  const { sea, coast } = (await json('/data/layers-comarca/sea.json')) ?? {}
+  const border = await json('/data/layers-comarca/border.json')
   await document.fonts.load('700 20px Caveat')
-  // Relieve opcional: sombreado y curvas de nivel
-  let terrain = null
-  const tr = await fetch('/data/terrain.json')
-  if (tr.ok) {
-    terrain = await tr.json()
-    for (const c of terrain.contours) {
+  await document.fonts.load('italic 700 20px Caveat')
+
+  // Relieve: el de la zona de Almería (fino, curvas cada 20 m) y el de la provincia (curvas cada 100 m)
+  const withBoxes = (t) => {
+    if (!t) return null
+    for (const c of t.contours) {
       const xs = c.pts.map((p) => p[0]), ys = c.pts.map((p) => p[1])
       c.bbox = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
     }
+    return t
+  }
+  const terrain = withBoxes(await json('/data/terrain.json'))
+  const terrainP = withBoxes(await json('/data/terrain-provincia.json'))
+
+  // Mar y costa simplificados a ~0,3 px del zoom (de cerca, casi toda la resolución)
+  const simplify = (pts, tol) => {
+    if (pts.length < 3) return pts
+    const keep = new Uint8Array(pts.length)
+    keep[0] = keep[pts.length - 1] = 1
+    // En un anillo cerrado el primer y el último punto coinciden: se parte también por el punto más lejano
+    let far = 0, best = 0
+    for (let i = 1; i < pts.length - 1; i++) {
+      const d = (pts[i][0] - pts[0][0]) ** 2 + (pts[i][1] - pts[0][1]) ** 2
+      if (d > best) { best = d; far = i }
+    }
+    const closed = pts[0][0] === pts.at(-1)[0] && pts[0][1] === pts.at(-1)[1]
+    if (closed) keep[far] = 1
+    const stack = closed ? [[0, far], [far, pts.length - 1]] : [[0, pts.length - 1]]
+    while (stack.length) {
+      const [i0, i1] = stack.pop()
+      const [ax, ay] = pts[i0], [bx, by] = pts[i1]
+      const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1e-12
+      let max = 0, idx = -1
+      for (let i = i0 + 1; i < i1; i++) {
+        const d = Math.abs(dy * pts[i][0] - dx * pts[i][1] + bx * ay - by * ax) / len
+        if (d > max) { max = d; idx = i }
+      }
+      if (max > tol) { keep[idx] = 1; stack.push([i0, idx], [idx, i1]) }
+    }
+    return pts.filter((_, i) => keep[i])
+  }
+  const seaByZoom = new Map()
+  function seaFor(z) {
+    if (!sea) return []
+    if (!seaByZoom.has(z)) {
+      const tol = 0.3 / (512 * 2 ** z)
+      const ring = simplify(sea, tol)
+      const feats = [{ id: -1, kind: 'sea', geom: [ring], area: true, bbox: [0, 0, 1, 1] }]
+      coast.forEach((l, i) => {
+        const g = simplify(l, tol)
+        const xs = g.map((p) => p[0]), ys = g.map((p) => p[1])
+        feats.push({ id: -2 - i, kind: 'coastline', geom: g, bbox: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] })
+      })
+      seaByZoom.set(z, { ring, feats })
+    }
+    return seaByZoom.get(z)
+  }
+
+  // Elementos de una tesela: comarca + detalle, sin repetir (mismo id de OpenStreetMap).
+  // Los nombres de pueblos y los picos se toman de la comarca (llevan los zooms en que caben); lo demás, del detalle.
+  async function featuresFor(z, x, y) {
+    const level = z <= 11 ? 'far' : 'near'
+    const cz = level === 'far' ? comIndex?.far.z ?? 8 : comIndex?.near.z ?? 11
+    const ck = `${x >> (z - cz)}_${y >> (z - cz)}`
+    const com = comKeys[level].has(ck) ? await chunk(`/data/layers-comarca/${level}/${ck}.json`) : []
+    const dk = `${x >> (z - detIndex.z)}_${y >> (z - detIndex.z)}`
+    // Lo que está en las dos capas se toma del detalle, salvo los nombres de lugar: esos los coloca la comarca
+    // (sin pisarse entre sí), y el detalle solo aporta los de barrios que la comarca no tiene
+    const comLabels = new Set(com.filter((f) => f.kind.startsWith('label')).map((f) => f.id))
+    const det = z >= 12 && detKeys.has(dk)
+      ? (await chunk(`/data/layers/${dk}.json`)).filter((f) => f.kind !== 'label-town' && !comLabels.has(f.id)) : []
+    const ids = new Set(det.map((f) => f.id))
+    return [...com.filter((f) => f.kind.startsWith('label') || !ids.has(f.id)), ...det]
   }
 
   // Dibuja una tesela y la devuelve como WebP en base64
   window.renderTile = async (z, x, y, type = 'image/webp', quality = 0.86) => {
-    const { features, sea: seaRing } = await chunk(`${x >> (z - CZ)}_${y >> (z - CZ)}`)
+    const { ring, feats } = seaFor(z)
+    const features = [...feats, ...(await featuresFor(z, x, y))]
     const canvas = document.createElement('canvas')
     canvas.width = canvas.height = 512
-    drawTile(canvas, { z, x, y, features, rough, seaRing, terrain })
+    drawTile(canvas, { z, x, y, features, rough, seaRing: ring, terrain, terrainP, border })
     return canvas.toDataURL(type, quality)
   }
   window.ready = true

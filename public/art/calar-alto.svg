@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" width="160" height="130">
+<defs>
+<filter id="t" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="103"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+<filter id="a" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="112"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+</defs>
+<ellipse cx="80" cy="118" rx="66" ry="8" fill="#3a2d26" opacity="0.13" filter="url(#a)"/>
+<g filter="url(#t)" stroke="#3a2d26" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+
+<path d="M0 116 L0 94 C24 70 44 66 64 70 C84 56 104 50 124 60 C140 66 152 78 160 86 L160 116 Z" fill="#a99b82"/>
+<path d="M0 116 L0 104 C30 92 60 96 90 100 C120 96 140 98 160 102 L160 116 Z" fill="#7d9c55"/>
+<path d="M54 66 v-14 h28 v14 Z" fill="#fbf7ee"/>
+<path d="M54 52 a14 14 0 0 1 28 0 Z" fill="#fbf7ee"/>
+<path d="M66 38 v12" fill="none" stroke-width="2.4"/>
+<path d="M96 58 v-10 h20 v10 Z" fill="#fbf7ee"/>
+<path d="M96 48 a10 10 0 0 1 20 0 Z" fill="#fbf7ee"/>
+<path d="M30 74 v-8 h14 v8 Z M30 66 a7 7 0 0 1 14 0 Z" fill="#fbf7ee"/>
+<path d="M120 22 l1.5 3 l3 1.5 l-3 1.5 l-1.5 3 l-1.5 -3 l-3 -1.5 l3 -1.5 Z M30 26 l1 2 l2 1 l-2 1 l-1 2 l-1 -2 l-2 -1 l2 -1 Z M84 16 l1 2 l2 1 l-2 1 l-1 2 l-1 -2 l-2 -1 l2 -1 Z" fill="#f2c15e" stroke-width="1"/>
+<path d="M140 30 a8 8 0 1 0 6 12 a6 6 0 1 1 -6 -12 Z" fill="#f2c15e" stroke-width="1.2"/>
+</g>
+</svg>

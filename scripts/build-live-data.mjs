@@ -5,7 +5,9 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { TOUR } from '../src/data/tour.js'
 import { placeById } from '../src/data/places.js'
+import { readdirSync, existsSync } from 'node:fs'
 import { BBOX } from '../render/area.js'
+import { ZONES } from '../render/zones.js'
 
 const osm = JSON.parse(readFileSync(new URL('../data/osm.json', import.meta.url)))
 const ways = osm.elements.filter((e) => e.type === 'way' && e.tags?.highway && e.geometry)
@@ -124,18 +126,45 @@ console.log('Recorrido:', legs.map((l) => `${l.from}→${l.to} ${l.metres} m`).j
 console.log('Total:', legs.reduce((s, l) => s + l.metres, 0), 'm')
 
 // ---------- Pueblos (para el buscador y para saber de qué pueblo es cada calle) ----------
-const towns = osm.elements
-  .filter((e) => e.type === 'node' && ['city', 'town', 'village'].includes(e.tags?.place) && e.tags.name && inside([e.lon, e.lat]))
-  .map((e) => ({ name: e.tags.name, at: [e.lon, e.lat] }))
+// Los de la zona de Almería, más todos los de la provincia (data/provincia/places.json) y las aldeas con casco dibujado
+const PROV = new URL('../data/provincia/', import.meta.url)
+const provNodes = ['places.json', 'hamlets.json'].flatMap((n) => existsSync(new URL(n, PROV)) ? JSON.parse(readFileSync(new URL(n, PROV))).elements : [])
+const zoneNames = new Set(ZONES.map((z) => z.name))
+const towns = []
+for (const e of [...osm.elements.filter((e) => e.type === 'node' && inside([e.lon, e.lat])), ...provNodes]) {
+  if (e.type !== 'node' || !e.tags?.name) continue
+  const ok = ['city', 'town', 'village'].includes(e.tags.place) || (e.tags.place === 'hamlet' && zoneNames.has(e.tags.name))
+  if (!ok) continue
+  if (towns.some((t) => t.name === e.tags.name && metres(t.at, [e.lon, e.lat]) < 3000)) continue
+  towns.push({ name: e.tags.name, at: [e.lon, e.lat] })
+}
+
+// Calles: las de la zona de Almería y las de los cascos de los pueblos con detalle (data/osm-provincia/detalle)
+const DET = new URL('../data/osm-provincia/detalle/', import.meta.url)
+const zoneBox = (z) => {
+  const dy = z.r / 110540, dx = z.r / (111320 * Math.cos((z.lat * Math.PI) / 180))
+  return [z.lon - dx, z.lat - dy, z.lon + dx, z.lat + dy]
+}
+const boxes = ZONES.map(zoneBox)
+const inZone = ([lon, lat]) => inside([lon, lat]) || boxes.some(([w, s, e, n]) => lon >= w && lon <= e && lat >= s && lat <= n)
+const seen = new Set(ways.map((w) => w.id))
+const streetWays = [...ways]
+if (existsSync(DET)) for (const file of readdirSync(DET)) {
+  for (const e of JSON.parse(readFileSync(new URL(file, DET))).elements) {
+    if (e.type !== 'way' || !e.tags?.highway || !e.geometry || seen.has(e.id)) continue
+    seen.add(e.id)
+    streetWays.push(e)
+  }
+}
 const townOf = (p) => towns.reduce((best, t) => (metres(p, t.at) < metres(p, best.at) ? t : best), towns[0]).name
 
 // ---------- Índice de calles ----------
 const STREET_TYPES = new Set(['primary', 'secondary', 'tertiary', 'residential', 'pedestrian', 'living_street', 'unclassified', 'trunk', 'footway', 'steps'])
 const byName = new Map()
-for (const w of ways) {
+for (const w of streetWays) {
   const name = w.tags.name
   if (!name || !STREET_TYPES.has(w.tags.highway)) continue
-  const pts = w.geometry.map((g) => [g.lon, g.lat]).filter(inside)
+  const pts = w.geometry.map((g) => [g.lon, g.lat]).filter(inZone)
   if (pts.length < 2) continue
   const len = pts.slice(1).reduce((s, p, j) => s + metres(pts[j], p), 0)
   // La misma calle puede existir en varios pueblos: se separa por pueblo
@@ -165,7 +194,7 @@ const streets = [...byName.values()]
   .map((s) => { const [x, y] = midpoint(s.best); return [s.name, round(x), round(y), s.town] })
   .sort((a, b) => a[0].localeCompare(b[0], 'es'))
 writeFileSync(new URL('../src/data/streets.json', import.meta.url), JSON.stringify({ towns: towns.map((t) => [t.name, round(t.at[0]), round(t.at[1])]), streets }))
-console.log('Pueblos:', towns.map((t) => t.name).join(', '))
+console.log('Pueblos:', towns.length)
 console.log('Calles en el buscador:', streets.length)
 
 // ---------- Farolas: un punto cada ~70 m en calles con vida ----------

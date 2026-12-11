@@ -43,6 +43,7 @@ export default function MapView({ onReady, label }) {
       el.current?.classList.toggle('z-lejos', z < 14.8)
       el.current?.classList.toggle('z-comarca', z < 13.4)
       el.current?.classList.toggle('z-cerca', z >= 16)
+      el.current?.classList.toggle('z-provincia', z < 11.5)
     }
     map.on('zoom', setZoomVars)
     setZoomVars()

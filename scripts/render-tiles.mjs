@@ -1,28 +1,28 @@
-// Dibuja todas las teselas del mapa (z13–17) y las guarda en public/tiles/{z}/{x}/{y}.webp
+// Dibuja las teselas de data/tile-list.json (npm run detail-tiles) y las guarda en public/tiles/{z}/{x}/{y}.webp
+// Uso: node scripts/render-tiles.mjs [zooms|todos] [oeste,sur,este,norte]
 import { mkdir, writeFile } from 'node:fs/promises'
 import { readFileSync } from 'node:fs'
 import { chromium } from 'file:///C:/Users/turri/Desktop/accesa/node_modules/playwright-core/index.mjs'
-import { BBOX, MIN_ZOOM, MAX_TILE_ZOOM } from '../render/area.js'
 import { tileRange } from '../render/geo.js'
 import { serve } from './serve.mjs'
 
 const WORKERS = 4
 const only = process.argv[2] && process.argv[2] !== 'todos' ? process.argv[2].split(',').map(Number) : null
 // Opcional: solo una zona, «oeste,sur,este,norte» (p. ej. para redibujar un barrio tras un cambio)
-const area = process.argv[3] ? (([west, south, east, north]) => ({ west, south, east, north }))(process.argv[3].split(',').map(Number)) : BBOX
-// En el zoom máximo, solo donde hay ciudad (npm run detail-tiles)
-const detail = new Set(JSON.parse(readFileSync(new URL('../data/detail-tiles.json', import.meta.url))).map(([x, y]) => `${x},${y}`))
+const area = process.argv[3] ? (([west, south, east, north]) => ({ west, south, east, north }))(process.argv[3].split(',').map(Number)) : null
+const tileList = JSON.parse(readFileSync(new URL('../data/tile-list.json', import.meta.url)))
 const jobs = []
-for (let z = MIN_ZOOM; z <= MAX_TILE_ZOOM; z++) {
+for (const [zs, tiles] of Object.entries(tileList)) {
+  const z = Number(zs)
   if (only && !only.includes(z)) continue
-  const r = tileRange(area, z)
-  for (let x = r.minX; x <= r.maxX; x++) for (let y = r.minY; y <= r.maxY; y++) {
-    if (z === MAX_TILE_ZOOM && !detail.has(`${x},${y}`)) continue
+  const r = area && tileRange(area, z)
+  for (const [x, y] of tiles) {
+    if (r && (x < r.minX || x > r.maxX || y < r.minY || y > r.maxY)) continue
     jobs.push({ z, x, y })
   }
 }
 // Ordenadas por trozo de datos, para que cada página cargue cada trozo una sola vez
-const chunkOf = (j) => `${j.x >> (j.z - 11)}_${j.y >> (j.z - 11)}`
+const chunkOf = (j) => (j.z >= 11 ? `${j.x >> (j.z - 11)}_${j.y >> (j.z - 11)}` : `${j.x >> (j.z - 8)}_${j.y >> (j.z - 8)}`)
 jobs.sort((a, b) => chunkOf(a).localeCompare(chunkOf(b)) || a.z - b.z)
 console.log(`${jobs.length} teselas`)
 

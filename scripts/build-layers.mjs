@@ -1,11 +1,30 @@
-// Convierte data/osm.json en capas listas para dibujar (data/layers.json):
-// coordenadas en Mercator normalizado [0,1], clasificadas por tipo y con un índice por rejilla.
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
+// Capas de detalle (calles y edificios): data/osm.json (zona de Almería) y data/osm-provincia/detalle/*.json
+// (cascos urbanos de la provincia) → data/layers/{cx}_{cy}.json en la rejilla del zoom 11.
+// Coordenadas en Mercator normalizado [0,1], clasificadas por tipo. El mar y la costa son comunes a toda la provincia
+// (scripts/build-province.mjs). Los ids salen de los de OpenStreetMap, igual que en las capas de comarca.
+import { readFile, readdir, writeFile, mkdir, rm } from 'node:fs/promises'
 import { BBOX } from '../render/area.js'
+import { ZONES } from '../render/zones.js'
+import { mergeLines, bboxOf } from '../render/sea.js'
 import { classify } from '../render/classify.js'
 import { mercator } from '../render/geo.js'
 
-const osm = JSON.parse(await readFile(new URL('../data/osm.json', import.meta.url), 'utf8'))
+const sources = [new URL('../data/osm.json', import.meta.url)]
+const DETAIL = new URL('../data/osm-provincia/detalle/', import.meta.url)
+for (const file of await readdir(DETAIL).catch(() => [])) if (file.endsWith('.json')) sources.push(new URL(file, DETAIL))
+const TYPE = { node: 0, way: 1, relation: 2 }
+const seen = new Set()
+const elements = []
+for (const src of sources) {
+  for (const e of JSON.parse(await readFile(src, 'utf8')).elements) {
+    const id = e.id * 4 + TYPE[e.type]
+    if (seen.has(id)) continue
+    seen.add(id)
+    e.oid = id
+    elements.push(e)
+  }
+}
+console.log(sources.length, 'archivos,', elements.length, 'elementos')
 
 const r7 = (v) => Math.round(v * 1e8) / 1e8
 const proj = (g) => g.map((p) => {
@@ -14,45 +33,15 @@ const proj = (g) => g.map((p) => {
 })
 const same = (a, b) => a[0] === b[0] && a[1] === b[1]
 
-// Une tramos de línea por sus extremos (costa, anillos de multipolígonos)
-function mergeLines(lines) {
-  const pool = lines.map((l) => [...l])
-  const out = []
-  while (pool.length) {
-    let cur = pool.shift()
-    let grew = true
-    while (grew) {
-      grew = false
-      for (let i = 0; i < pool.length; i++) {
-        const l = pool[i]
-        if (same(cur.at(-1), l[0])) cur = cur.concat(l.slice(1))
-        else if (same(cur[0], l.at(-1))) cur = l.concat(cur.slice(1))
-        else if (same(cur.at(-1), l.at(-1))) cur = cur.concat([...l].reverse().slice(1))
-        else if (same(cur[0], l[0])) cur = [...l].reverse().concat(cur.slice(1))
-        else continue
-        pool.splice(i, 1)
-        grew = true
-        break
-      }
-    }
-    out.push(cur)
-  }
-  return out
-}
-
 const features = []
-let fid = 0
-const add = (kind, geom, extra = {}) => features.push({ id: fid++, kind, geom, ...extra })
+let e
+const add = (kind, geom, extra = {}) => features.push({ id: e.oid, kind, geom, ...extra })
 
-const coast = []
-for (const e of osm.elements) {
+for (e of elements) {
   const t = e.tags ?? {}
-  if (t.natural === 'coastline' && e.geometry) {
-    coast.push(proj(e.geometry))
-    continue
-  }
+  if (t.natural === 'coastline') continue
   const kind = classify(t)
-  if (!kind) continue
+  if (!kind || kind === 'peak' || kind === 'protected') continue
   if (e.type === 'node') {
     if (kind.startsWith('label')) add(kind, [proj([e])[0]], { name: t.name })
     continue
@@ -71,89 +60,8 @@ for (const e of osm.elements) {
   }
 }
 
-// Mar: se recorta la costa a una caja algo mayor que el mapa y se cierra por el borde de la caja,
-// por el lado que deja dentro la bahía de Almería (la costa de OSM lleva la tierra a la izquierda).
-const coastLines = mergeLines(coast).sort((a, b) => b.length - a.length)
-const M = 0.03
-const [qx0, qy0] = mercator(BBOX.west - M, BBOX.north + M)
-const [qx1, qy1] = mercator(BBOX.east + M, BBOX.south - M)
-const inBox = ([x, y]) => x > qx0 && x < qx1 && y > qy0 && y < qy1
-// Punto del borde de la caja donde el tramo a→b (a dentro, b fuera) la cruza
-function exitPoint(a, b) {
-  let t = 1
-  for (const [d, lo, hi] of [[0, qx0, qx1], [1, qy0, qy1]]) {
-    const delta = b[d] - a[d]
-    if (delta > 0 && b[d] > hi) t = Math.min(t, (hi - a[d]) / delta)
-    if (delta < 0 && b[d] < lo) t = Math.min(t, (lo - a[d]) / delta)
-  }
-  return [r7(a[0] + (b[0] - a[0]) * t), r7(a[1] + (b[1] - a[1]) * t)]
-}
-// El tramo de costa más largo dentro de la caja
-let best = null
-for (const line of coastLines) {
-  let run = []
-  const flush = () => { if (!best || run.length > best.length) best = run; run = [] }
-  line.forEach((p, i) => {
-    if (inBox(p)) {
-      if (!run.length && i > 0) run.push(exitPoint(p, line[i - 1]))
-      run.push(p)
-    } else if (run.length) {
-      run.push(exitPoint(line[i - 1], p))
-      flush()
-    }
-  })
-  if (run.length) flush()
-}
-const main = best
-// Posición a lo largo del perímetro de la caja (sentido horario en pantalla: arriba, derecha, abajo, izquierda)
-const W = qx1 - qx0, H = qy1 - qy0
-const perim = ([x, y]) => {
-  const e = 1e-7
-  if (Math.abs(y - qy0) < e) return x - qx0
-  if (Math.abs(x - qx1) < e) return W + (y - qy0)
-  if (Math.abs(y - qy1) < e) return W + H + (qx1 - x)
-  return 2 * W + H + (qy1 - y)
-}
-const corners = [[W, [qx1, qy0]], [W + H, [qx1, qy1]], [2 * W + H, [qx0, qy1]], [2 * W + 2 * H, [qx0, qy0]]]
-function closeRing(dir) {
-  const total = 2 * W + 2 * H
-  const from = perim(main.at(-1)), to = perim(main[0])
-  const path = []
-  const span = dir > 0 ? (to - from + total) % total : (from - to + total) % total
-  const cs = corners.flatMap(([t, p]) => [[t, p], [t - total, p], [t + total, p]])
-    .map(([t, p]) => [dir > 0 ? (t - from + total * 2) % total : (from - t + total * 2) % total, p])
-    .filter(([d]) => d > 0 && d < span)
-    .sort((a, b) => a[0] - b[0])
-  const seenC = new Set()
-  for (const [, p] of cs) { const k = p.join(); if (!seenC.has(k)) { seenC.add(k); path.push(p) } }
-  return [...main, ...path, main[0]]
-}
-const inside = (ring, [x, y]) => {
-  let c = false
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i], [xj, yj] = ring[j]
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c
-  }
-  return c
-}
-const bay = mercator(-2.45, 36.78)
-const ring = [1, -1].map(closeRing).find((r) => inside(r, bay))
-if (!ring) throw new Error('No se pudo cerrar el mar')
-features.unshift({ id: -1, kind: 'sea', geom: [ring], area: true })
-features.push({ id: -2, kind: 'coastline', geom: main })
-
 // Caja de cada elemento, para filtrar rápido por tesela
-for (const f of features) {
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
-  const pts = f.area ? f.geom.flat() : f.geom
-  for (const [x, y] of pts) {
-    if (x < minX) minX = x
-    if (y < minY) minY = y
-    if (x > maxX) maxX = x
-    if (y > maxY) maxY = y
-  }
-  f.bbox = [minX, minY, maxX, maxY]
-}
+for (const f of features) f.bbox = bboxOf(f)
 
 const counts = {}
 for (const f of features) counts[f.kind] = (counts[f.kind] ?? 0) + 1
@@ -176,16 +84,21 @@ for (const f of features) {
 const dir = new URL('../data/layers/', import.meta.url)
 await rm(dir, { recursive: true, force: true })
 await mkdir(dir, { recursive: true })
-// Solo hacen falta los trozos que tocan la zona del mapa (el mar y la costa se salen mucho)
-const [bx0, by0] = mercator(BBOX.west, BBOX.north)
-const [bx1, by1] = mercator(BBOX.east, BBOX.south)
+// Solo hacen falta los trozos que tocan la zona de Almería o algún casco urbano
+const boxes = [BBOX, ...ZONES.map((z) => {
+  const dLat = z.r / 110540, dLon = z.r / (111320 * Math.cos((z.lat * Math.PI) / 180))
+  return { west: z.lon - dLon, east: z.lon + dLon, south: z.lat - dLat, north: z.lat + dLat }
+})].map((b) => {
+  const [x0, y0] = mercator(b.west, b.north)
+  const [x1, y1] = mercator(b.east, b.south)
+  return [Math.floor(x0 * n), Math.floor(y0 * n), Math.floor(x1 * n), Math.floor(y1 * n)]
+})
 const wanted = []
 for (const [k, list] of chunks) {
   const [cx, cy] = k.split('_').map(Number)
-  if (cx < Math.floor(bx0 * n) || cx > Math.floor(bx1 * n) || cy < Math.floor(by0 * n) || cy > Math.floor(by1 * n)) continue
+  if (!boxes.some(([x0, y0, x1, y1]) => cx >= x0 && cx <= x1 && cy >= y0 && cy <= y1)) continue
   await writeFile(new URL(`${k}.json`, dir), JSON.stringify({ features: list }))
   wanted.push(k)
-  console.log('trozo', k, list.length, 'elementos')
 }
 await writeFile(new URL('index.json', dir), JSON.stringify({ z: CHUNK_Z, chunks: wanted }))
-console.log(counts, 'costa:', coastLines.length, 'tramos,', main.length, 'puntos')
+console.log(counts)

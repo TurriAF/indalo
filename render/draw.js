@@ -17,9 +17,11 @@ const ROADS = {
   'road-service': { m: 4.5, min: 0.6, fill: P.road },
   'road-ped': { m: 6, min: 0.8, fill: P.ped },
 }
-const ROAD_MIN_ZOOM = { 'road-major': 13, 'road-mid': 13, 'road-minor': 14, 'road-service': 15, 'road-ped': 14 }
+const ROAD_MIN_ZOOM = { 'road-major': 9, 'road-mid': 11, 'road-minor': 14, 'road-service': 15, 'road-ped': 14 }
+// Nombres de pueblos a escala de comarca (los zooms en que cabe cada uno vienen calculados en f.zs)
+const TOWN_SIZE = { 9: 15, 10: 17, 11: 19, 12: 22, 13: 26, 14: 30, 15: 34 }
 
-export function drawTile(canvas, { z, x, y, features, rough, seaRing, terrain }) {
+export function drawTile(canvas, { z, x, y, features, rough, seaRing, terrain, terrainP, border }) {
   const ctx = canvas.getContext('2d')
   const scale = TILE * 2 ** z
   const ox = x * TILE, oy = y * TILE
@@ -113,22 +115,51 @@ export function drawTile(canvas, { z, x, y, features, rough, seaRing, terrain })
   }
   for (const f of byKind('water')) wash(f, P.water, { alpha: 0.75, edge: 0.4, amp: 2 })
 
-  // 2b. Curvas de nivel a mano (cada 20 m; las de 100 m, más marcadas)
-  if (terrain && z <= 17) {
+  // 2b. Curvas de nivel a mano. Zona de Almería: cada 20 m (las de 100 m, más marcadas), dentro de su rejilla fina.
+  // Resto de la provincia: cada 100 m (las de 500 m, más marcadas), fuera de esa rejilla.
+  const cityRect = terrain && new Path2D()
+  if (terrain) {
+    const [ax, ay] = px(mercatorXY(terrain.west, terrain.north))
+    const [bx, by] = px(mercatorXY(terrain.west + (terrain.cols - 1) * terrain.step, terrain.north - (terrain.rows - 1) * terrain.step))
+    cityRect.rect(ax, ay, bx - ax, by - ay)
+  }
+  const drawContours = (t, levelOf, clip) => {
     ctx.save()
+    if (clip) ctx.clip(clip, 'evenodd')
     ctx.strokeStyle = P.contour
     ctx.lineCap = ctx.lineJoin = 'round'
-    for (const c of terrain.contours) {
+    for (const c of t.contours) {
       if (c.bbox[0] > tb[2] || c.bbox[2] < tb[0] || c.bbox[1] > tb[3] || c.bbox[3] < tb[1]) continue
-      const major = c.e % 100 === 0
-      if (z <= 12 && !major) continue
-      if (z === 13 && !major && c.e % 40) continue
-      ctx.globalAlpha = (major ? 0.55 : 0.3) * (z >= 17 ? 0.6 : 1)
-      ctx.lineWidth = major ? 1.3 : 0.8
+      const level = levelOf(c.e)
+      if (!level) continue
+      ctx.globalAlpha = (level === 2 ? 0.55 : 0.3) * (z >= 17 ? 0.6 : 1)
+      ctx.lineWidth = (level === 2 ? 1.3 : 0.8) * (z <= 10 ? 0.8 : 1)
       const p = new Path2D()
-      wobble(c.pts, 2, c.e).forEach(([a, b], i) => (i ? p.lineTo(a, b) : p.moveTo(a, b)))
+      wobble(c.pts, z <= 11 ? 1.2 : 2, c.e).forEach(([a, b], i) => (i ? p.lineTo(a, b) : p.moveTo(a, b)))
       ctx.stroke(p)
     }
+    ctx.restore()
+  }
+  if (terrain && z >= 12) drawContours(terrain, (e) => (e % 100 === 0 ? 2 : z <= 12 ? 0 : z === 13 && e % 40 ? 0 : 1), cityRect)
+  if (terrainP) {
+    let outside = null
+    if (terrain && z >= 12) {
+      outside = new Path2D()
+      outside.rect(-10, -10, TILE + 20, TILE + 20)
+      outside.addPath(cityRect)
+    }
+    drawContours(terrainP, (e) => (e % 500 === 0 ? 2 : z <= 10 && e % 200 ? 0 : 1), outside)
+  }
+
+  // 2c. Espacios protegidos: borde verde punteado
+  if (z >= 10 && z <= 14) for (const f of byKind('protected')) if (f.area) {
+    ctx.save()
+    ctx.strokeStyle = P.protected
+    ctx.globalAlpha = 0.75
+    ctx.lineWidth = z >= 13 ? 2.2 : 1.6
+    ctx.setLineDash([2, 5])
+    ctx.lineCap = 'round'
+    ctx.stroke(ringPath(f.geom, 2, f.id))
     ctx.restore()
   }
 
@@ -141,27 +172,28 @@ export function drawTile(canvas, { z, x, y, features, rough, seaRing, terrain })
     ctx.globalAlpha = 0.9
     ctx.fill(p)
     ctx.clip(p)
-    const coast = visible.find((f) => f.kind === 'coastline')
-    if (coast) {
+    for (const coast of byKind('coastline')) {
       const base = coast.geom.map(px)
       ;[5, 11, 19, 30].forEach((d, i) => {
+        if (z <= 10 && i > 1) return
         ctx.strokeStyle = P.seaLine
         ctx.globalAlpha = 0.55 - i * 0.12
-        ctx.lineWidth = 1.2
-        ctx.stroke(offsetPath(base, d * (z >= 15 ? 1 : 0.6)))
+        ctx.lineWidth = z <= 10 ? 1 : 1.2
+        ctx.stroke(offsetPath(base, d * (z >= 15 ? 1 : z >= 12 ? 0.6 : 0.4)))
       })
     }
     ctx.restore()
     drawWaves(ctx, { scale, ox, oy, z, ring: seaRing, P })
   }
-  const coast = visible.find((f) => f.kind === 'coastline')
-  if (coast) rc.linearPath(coast.geom.map(px), opts(coast, { strokeWidth: z >= 15 ? 1.8 : 1.3, roughness: 0.7 }))
+  for (const coast of byKind('coastline')) rc.linearPath(coast.geom.map(px), opts(coast, { strokeWidth: z >= 15 ? 1.8 : z >= 12 ? 1.3 : 1.1, roughness: z >= 12 ? 0.7 : 0.4 }))
 
   // 4. Cauces y espigones
-  for (const f of byKind('waterway')) if (!f.area && z >= 14) {
+  // Ríos desde lejos; ramblas y arroyos al acercarse
+  for (const f of byKind('waterway')) if (!f.area && (z >= 14 || (f.river && z >= 10) || z >= 12)) {
     ctx.save()
     ctx.strokeStyle = P.water
-    ctx.lineWidth = z >= 16 ? 3 : 1.5
+    ctx.globalAlpha = z >= 14 || f.river ? 1 : 0.6
+    ctx.lineWidth = z >= 16 ? 3 : z >= 14 ? 1.5 : f.river ? 1.4 : 0.8
     ctx.lineCap = 'round'
     ctx.stroke(linePath(f.geom.map(px)))
     ctx.restore()
@@ -188,10 +220,12 @@ export function drawTile(canvas, { z, x, y, features, rough, seaRing, terrain })
   // 6. Calles: primero el borde en tinta de todas, luego el relleno (así se unen limpias en los cruces)
   const roadKinds = ['road-service', 'road-minor', 'road-ped', 'road-mid', 'road-major'].filter((k) => z >= ROAD_MIN_ZOOM[k])
   const roads = roadKinds.flatMap((k) => byKind(k).filter((f) => !f.area))
-  const rw = (f) => widthPx(ROADS[f.kind].m, z, ROADS[f.kind].min)
+  // De lejos: las carreteras principales con borde y relleno; las secundarias, una línea fina
+  const thin = z <= 11 ? 1.6 : 2.2
+  const rw = (f) => widthPx(ROADS[f.kind].m, z, z <= 11 ? { 'road-major': 1.8, 'road-mid': 1 }[f.kind] ?? ROADS[f.kind].min : ROADS[f.kind].min)
   for (const f of roads) {
     const w = rw(f)
-    if (w < 2.2) continue
+    if (w < thin) continue
     const pts = f.geom.map(px)
     if (detail >= 1) rc.linearPath(pts, opts(f, { strokeWidth: w + 1.8, roughness: 0.45, bowing: 0.3, disableMultiStroke: detail < 2 }))
     else {
@@ -206,7 +240,7 @@ export function drawTile(canvas, { z, x, y, features, rough, seaRing, terrain })
   for (const f of roads) {
     const w = rw(f)
     ctx.save()
-    ctx.strokeStyle = w < 2.2 ? P.inkSoft : ROADS[f.kind].fill
+    ctx.strokeStyle = w < thin ? P.inkSoft : ROADS[f.kind].fill
     ctx.lineWidth = w
     ctx.lineCap = ctx.lineJoin = 'round'
     ctx.stroke(linePath(f.geom.map(px)))
@@ -304,6 +338,38 @@ export function drawTile(canvas, { z, x, y, features, rough, seaRing, terrain })
     }
   }
 
+  // 10b. Fuera de la provincia (antes de los nombres, que quedan encima): velo de papel sobre la tierra vecina y el límite en raya y punto
+  if (border) {
+    ctx.save()
+    const outside = new Path2D()
+    outside.rect(-10, -10, TILE + 20, TILE + 20)
+    outside.addPath(ringPath([border.outline], 0))
+    ctx.clip(outside, 'evenodd')
+    const sea = visible.find((f) => f.kind === 'sea')
+    if (sea) {
+      const land = new Path2D()
+      land.rect(-10, -10, TILE + 20, TILE + 20)
+      land.addPath(ringPath(sea.geom, 0))
+      ctx.clip(land, 'evenodd')
+    }
+    ctx.fillStyle = P.paper
+    ctx.globalAlpha = 0.62
+    ctx.fillRect(0, 0, TILE, TILE)
+    ctx.restore()
+    ctx.save()
+    ctx.strokeStyle = P.border
+    ctx.globalAlpha = 0.7
+    ctx.lineWidth = z >= 13 ? 2.4 : 1.8
+    ctx.setLineDash([12, 4, 2, 4])
+    ctx.lineCap = 'round'
+    for (const l of border.border) {
+      const p = new Path2D()
+      wobble(l, 1.5, 77).forEach(([a, b], i) => (i ? p.lineTo(a, b) : p.moveTo(a, b)))
+      ctx.stroke(p)
+    }
+    ctx.restore()
+  }
+
   // 11. Nombres de barrios con letra manuscrita
   if (z >= 14 && z <= 16) {
     const size = z === 14 ? 15 : z === 15 ? 19 : 24
@@ -329,14 +395,64 @@ export function drawTile(canvas, { z, x, y, features, rough, seaRing, terrain })
     ctx.restore()
   }
 
-  // 11b. Nombres de los pueblos, más grandes y desde lejos
+  // 11a. Picos: triángulo de tinta, nombre y altura
+  if (z >= 11 && z <= 15) {
+    ctx.save()
+    ctx.textAlign = 'center'
+    for (const f of labels('peak')) {
+      // De lejos, solo los picos altos: así no se llenan de nombres las sierras
+      // (los que caben en cada zoom los decide scripts/build-province.mjs)
+      if (z <= 14 && !f.zs?.includes(z)) continue
+      const [a, b] = px(f.geom[0])
+      ctx.fillStyle = P.ink
+      ctx.beginPath()
+      ctx.moveTo(a, b - 6); ctx.lineTo(a + 5, b + 3); ctx.lineTo(a - 5, b + 3)
+      ctx.closePath()
+      ctx.fill()
+      ctx.font = `700 ${z >= 13 ? 17 : 14}px Caveat`
+      ctx.textBaseline = 'top'
+      const text = f.ele ? `${f.name} · ${f.ele} m` : f.name
+      ctx.lineWidth = 3.5
+      ctx.strokeStyle = P.paper
+      ctx.strokeText(text, a, b + 5)
+      ctx.fillStyle = P.label
+      ctx.fillText(text, a, b + 5)
+    }
+    ctx.restore()
+  }
+
+  // 11a2. Nombres de los espacios protegidos, en verde y en cursiva
+  if (z >= 10 && z <= 12) {
+    ctx.save()
+    ctx.font = `italic 700 ${z === 10 ? 15 : 18}px Caveat`
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    for (const f of labels('protected')) {
+      if (!f.lp) continue
+      const size = Math.max(f.bbox[2] - f.bbox[0], f.bbox[3] - f.bbox[1]) * scale
+      if (size < 160) continue
+      const [a, b] = px(f.lp)
+      ctx.lineWidth = 4
+      ctx.strokeStyle = P.paper
+      ctx.globalAlpha = 0.8
+      ctx.strokeText(f.name, a, b)
+      ctx.globalAlpha = 1
+      ctx.fillStyle = P.protected
+      ctx.fillText(f.name, a, b)
+    }
+    ctx.restore()
+  }
+
+  // 11b. Nombres de los pueblos, más grandes y desde lejos (de lejos, solo los que caben sin pisarse)
   if (z <= 15) {
-    const size = z <= 12 ? 22 : z === 13 ? 26 : z === 14 ? 30 : 34
+    const size = TOWN_SIZE[z]
     ctx.save()
     ctx.font = `700 ${size}px Caveat`
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     for (const f of labels('label-town')) {
+      if (z <= 13 && f.zs && !f.zs.includes(z)) continue
+      if (z <= 13 && !f.zs) continue
       const [a, b] = px(f.geom[0])
       ctx.save()
       ctx.translate(a, b)
@@ -353,33 +469,52 @@ export function drawTile(canvas, { z, x, y, features, rough, seaRing, terrain })
     ctx.restore()
   }
 
+  // Máscara de lo que queda fuera de la provincia: ahí el relieve se suaviza, como el resto del dibujo
+  let outsideMask = null
+  if (border) {
+    const m = new OffscreenCanvas(TILE, TILE).getContext('2d', { willReadFrequently: true })
+    const p = new Path2D()
+    p.rect(-10, -10, TILE + 20, TILE + 20)
+    p.addPath(ringPath([border.outline], 0))
+    m.fill(p, 'evenodd')
+    outsideMask = m.getImageData(0, 0, TILE, TILE).data
+  }
+
   // 12. Grano de papel y manchas suaves de acuarela, también en coordenadas globales
-  paperGrain(ctx, ox, oy, z, scale, terrain)
+  paperGrain(ctx, ox, oy, z, scale, terrain, terrainP, outsideMask)
 }
 
-function paperGrain(ctx, ox, oy, z, scale, terrain) {
+const mercatorXY = (lon, lat) => {
+  const s = Math.sin((lat * Math.PI) / 180)
+  return [(lon + 180) / 360, 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)]
+}
+
+// Sombreado de laderas: la rejilla fina de Almería donde la hay; si no, la de la provincia
+function paperGrain(ctx, ox, oy, z, scale, fine, coarse, outsideMask) {
   const img = ctx.getImageData(0, 0, TILE, TILE)
   const d = img.data
   const k = 2 ** (z - 15)
-  // Columna/fila de la rejilla de alturas para cada píxel (la longitud depende de x; la latitud, de y)
-  let col, row
-  if (terrain) {
-    col = new Float32Array(TILE)
-    row = new Float32Array(TILE)
-    for (let i = 0; i < TILE; i++) col[i] = ((((ox + i) / scale) * 360 - 180) - terrain.west) / terrain.step
-    for (let j = 0; j < TILE; j++) {
-      const n = Math.PI - 2 * Math.PI * ((oy + j) / scale)
-      const lat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)))
-      row[j] = (terrain.north - lat) / terrain.step
-    }
+  // Para cada rejilla de alturas: columna y fila de cada píxel (la longitud depende de x; la latitud, de y)
+  const lon = new Float64Array(TILE), lat = new Float64Array(TILE)
+  for (let i = 0; i < TILE; i++) lon[i] = ((ox + i) / scale) * 360 - 180
+  for (let j = 0; j < TILE; j++) {
+    const n = Math.PI - 2 * Math.PI * ((oy + j) / scale)
+    lat[j] = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)))
   }
-  const shadeAt = (c, r) => {
-    const { cols, rows, shade } = terrain
-    if (c < 0 || r < 0 || c >= cols - 1 || r >= rows - 1) return 181
+  const grids = [fine, coarse].filter(Boolean).map((t) => ({
+    t,
+    col: lon.map((v) => (v - t.west) / t.step),
+    row: lat.map((v) => (t.north - v) / t.step),
+  }))
+  const sample = ({ t, col, row }, i, j) => {
+    const c = col[i], r = row[j]
+    if (c < 0 || r < 0 || c >= t.cols - 1 || r >= t.rows - 1) return null
     const c0 = c | 0, r0 = r | 0, fc = c - c0, fr = r - r0
-    const i = r0 * cols + c0
-    return (shade[i] * (1 - fc) + shade[i + 1] * fc) * (1 - fr) + (shade[i + cols] * (1 - fc) + shade[i + cols + 1] * fc) * fr
+    const ix = r0 * t.cols + c0, sh = t.shade
+    return (sh[ix] * (1 - fc) + sh[ix + 1] * fc) * (1 - fr) + (sh[ix + t.cols] * (1 - fc) + sh[ix + t.cols + 1] * fc) * fr
   }
+  // De lejos el relieve se marca un poco más, para que se lean las sierras
+  const relief = z <= 10 ? 1.35 : z <= 12 ? 1.15 : 1
   for (let j = 0; j < TILE; j++) {
     for (let i = 0; i < TILE; i++) {
       const gx = ox + i, gy = oy + j
@@ -387,11 +522,21 @@ function paperGrain(ctx, ox, oy, z, scale, terrain) {
       const grain = hash2(gx, gy, 1) - 0.5 // fibra del papel
       const f = 1 + blot * 0.09 + grain * 0.045
       // Sombra de ladera cálida (más en el azul que en el rojo) y un poco de luz en las caras al noroeste
-      const sh = terrain ? shadeAt(col[i], row[j]) / 255 - 0.707 : 0
+      // La rejilla fina se funde con la de la provincia en sus últimas 40 celdas, para que no se note el corte
+      let v = null
+      const g0 = grids[0], g1 = grids[1]
+      const a = g0 && sample(g0, i, j)
+      if (a != null && g1) {
+        const edge = Math.min(g0.col[i], g0.t.cols - 1 - g0.col[i], g0.row[j], g0.t.rows - 1 - g0.row[j])
+        const w = Math.min(1, edge / 40)
+        const b = sample(g1, i, j)
+        v = b == null || w >= 1 ? a : a * w + b * (1 - w)
+      } else v = a ?? (g1 ? sample(g1, i, j) : null)
+      const o = (j * TILE + i) * 4
+      const sh = v == null ? 0 : (v / 255 - 0.707) * relief * (outsideMask && outsideMask[o + 3] > 127 ? 0.35 : 1)
       const kr = sh < 0 ? 1 + sh * 0.55 : 1 + sh * 0.12
       const kg = sh < 0 ? 1 + sh * 0.7 : 1 + sh * 0.12
       const kb = sh < 0 ? 1 + sh * 0.95 : 1 + sh * 0.1
-      const o = (j * TILE + i) * 4
       d[o] = Math.min(255, d[o] * f * kr)
       d[o + 1] = Math.min(255, d[o + 1] * f * kg)
       d[o + 2] = Math.min(255, d[o + 2] * f * kb)

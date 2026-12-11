@@ -17,12 +17,20 @@
     "build-services": "node scripts/build-services.mjs",
     "build-sound-data": "node scripts/build-sound-data.mjs",
     "detail-tiles": "node scripts/detail-tiles.mjs",
-    "e2e": "node scripts/e2e.mjs"
+    "e2e": "node scripts/e2e.mjs",
+    "build-zones": "node scripts/build-zones.mjs",
+    "fetch-province": "node scripts/fetch-province.mjs",
+    "build-province": "node scripts/build-province.mjs",
+    "fetch-wiki": "node scripts/fetch-wiki.mjs",
+    "pbf-to-parts": "node --max-old-space-size=6144 scripts/pbf-to-parts.mjs",
+    "pbf-services": "node --max-old-space-size=4096 scripts/pbf-services.mjs",
+    "sample-tiles": "node scripts/sample-tiles.mjs"
   },
   "devDependencies": {
     "@fontsource/caveat": "^5.3.1",
     "@vitejs/plugin-react": "^6.3.1",
     "axe-core": "^4.14.1",
+    "osm-pbf-parser": "^2.3.0",
     "roughjs": "^4.6.6",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"

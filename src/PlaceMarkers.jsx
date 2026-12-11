@@ -1,6 +1,10 @@
 import { useEffect, useRef } from 'react'
 import * as maplibregl from 'maplibre-gl'
 import { PLACES } from './data/places.js'
+import { BBOX } from '../render/area.js'
+
+// Lugares de la zona de Almería: de lejos (vista de provincia) solo se deja la Alcazaba, para que no se amontonen
+const inCity = ([lon, lat]) => lon > BBOX.west && lon < BBOX.east && lat > BBOX.south && lat < BBOX.north
 
 // Marcadores accesibles: cada lugar es un botón con nombre. Los monumentos llevan su ilustración.
 export default function PlaceMarkers({ map, lang, t, selectedId, onSelect }) {
@@ -11,7 +15,7 @@ export default function PlaceMarkers({ map, lang, t, selectedId, onSelect }) {
     const markers = PLACES.map((p) => {
       const btn = document.createElement('button')
       btn.type = 'button'
-      btn.className = (p.art ? 'marca marca-arte' : 'marca marca-punto') + (p.labelAbove ? ' nombre-arriba' : '') + (p.category === 'pueblo' ? ' marca-pueblo' : '')
+      btn.className = (p.art ? 'marca marca-arte' : 'marca marca-punto') + (p.labelAbove ? ' nombre-arriba' : '') + (p.category === 'pueblo' ? ' marca-pueblo' : '') + (inCity(p.coords) && p.id !== 'alcazaba' ? ' marca-ciudad' : '')
       btn.dataset.id = p.id
       if (p.art) {
         const img = document.createElement('img')

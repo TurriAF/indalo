@@ -1,7 +1,7 @@
 import { RASTER_LAYERS } from './mapConfig.js'
 // Capas que se pintan encima de las teselas: luz del día y de la noche, farolas y ruta del paseo.
 // Todo se hace con propiedades de MapLibre: las teselas no se vuelven a generar.
-import { BBOX } from '../render/area.js'
+import { PROVINCE as BBOX } from '../render/area.js'
 import route from './data/tourRoute.json'
 
 // Cómo se ve cada fase de luz
@@ -25,7 +25,7 @@ export function addLiveLayers(map, onDone) {
     map.addSource('farolas', { type: 'geojson', data: { type: 'MultiPoint', coordinates: [] } })
     import('./data/lamps.json').then(({ default: lamps }) => map.getSource('farolas')?.setData({ type: 'MultiPoint', coordinates: lamps }))
     map.addLayer({
-      id: 'farolas', type: 'circle', source: 'farolas',
+      id: 'farolas', type: 'circle', source: 'farolas', minzoom: 12, // de lejos serían una mancha amarilla
       paint: {
         'circle-color': '#ffd479',
         'circle-radius': ['interpolate', ['exponential', 2], ['zoom'], 13, 1.6, 17, 9, 18, 15],
